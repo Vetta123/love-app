@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Для тебя ❤️</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Любовь">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(160deg, #ffeef8 0%, #ffd1e8 60%, #ffb8d9 100%);
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #3d3d3d;
+            padding-top: max(24px, env(safe-area-inset-top));
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+        }
+        .screen {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.25);
+            animation: fadeIn 0.4s ease;
+        }
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: #ff6b9d; font-size: 26px; margin: 0 0 8px; text-align: center; }
+        h2 { color: #ff6b9d; font-size: 20px; margin: 0 0 12px; text-align: center; }
+        .lead { text-align: center; font-size: 16px; color: #666; margin: 0 0 22px; line-height: 1.5; }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ffd1e8, transparent);
+            margin: 26px 0;
+        }
+
+        /* Экран установки */
+        .step {
+            display: flex; align-items: flex-start; gap: 14px;
+            margin-bottom: 14px; padding: 14px;
+            background: #fff5fa; border-radius: 16px;
+        }
+        .step-num {
+            flex-shrink: 0; width: 32px; height: 32px;
+            background: #ff6b9d; color: #fff; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 15px;
+        }
+        .step-text { font-size: 15px; line-height: 1.5; }
+        .step-text b { color: #ff6b9d; }
+
+        .install-btn {
+            display: block; width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #ff6b9d, #ff4d8d);
+            color: #fff; border: none; border-radius: 18px;
+            font-size: 17px; font-weight: 600;
+            cursor: pointer; margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.35);
+        }
+        .install-btn:active { transform: scale(0.98); }
+        .install-btn.secondary {
+            background: transparent; color: #ff6b9d;
+            box-shadow: none; font-weight: 500;
+            font-size: 14px; padding: 12px; margin-top: 12px;
+        }
+
+        .hint-arrow { text-align: center; font-size: 28px; margin: 4px 0 12px; }
+        .hint-arrow.ios { transform: rotate(180deg); }
+
+        /* Экран любви */
+        .heart-big {
+            font-size: 68px; text-align: center;
+            animation: beat 1.4s infinite;
+            display: block; margin: 4px 0 12px;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .love-message {
+            text-align: center; font-size: 19px; font-weight: 500;
+            color: #ff4d8d; min-height: 56px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 14px 0 16px; padding: 0 8px;
+            transition: opacity 0.3s;
+        }
+        .tap-btn {
+            display: block; width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #ff6b9d, #ff4d8d);
+            color: #fff; border: none; border-radius: 18px;
+            font-size: 17px; font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4); }
+            50% { box-shadow: 0 10px 35px rgba(255, 107, 157, 0.65); }
+        }
+        .tap-btn:active { transform: scale(0.97); animation: none; }
+
+        /* Блок Нового года */
+        .newyear-block { text-align: center; }
+        .newyear-block .tree { font-size: 44px; display: block; margin-bottom: 8px; }
+        .countdown {
+            display: flex; justify-content: center; gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .countdown-cell {
+            background: #fff5fa; border-radius: 14px;
+            padding: 10px 12px; min-width: 62px;
+        }
+        .countdown-num {
+            font-size: 24px; font-weight: 700; color: #ff6b9d;
+            line-height: 1; display: block;
+        }
+        .countdown-label {
+            font-size: 11px; color: #999; text-transform: uppercase;
+            letter-spacing: 0.5px; margin-top: 4px;
+        }
+        .support-btn {
+            display: block; width: 100%; padding: 14px;
+            background: #fff5fa; color: #ff4d8d;
+            border: 2px solid #ffd1e8; border-radius: 18px;
+            font-size: 16px; font-weight: 600;
+            cursor: pointer; margin-top: 8px;
+        }
+        .support-btn:active { transform: scale(0.98); background: #ffe5f1; }
+
+        .banner {
+            position: fixed;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            left: 16px; right: 16px; max-width: 420px;
+            margin: 0 auto;
+            background: #3d3d3d; color: #fff;
+            padding: 12px 18px; border-radius: 14px;
+            font-size: 13px; text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease; z-index: 100;
+        }
+        .banner b { color: #ffb8d9; }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1: Установка -->
+    <div id="install-screen" class="screen hidden">
+        <h1>Привет ❤️</h1>
+        <p class="lead">Это маленький подарок, сделанный специально для тебя.<br>Добавь его на главный экран телефона — и оно всегда будет под рукой.</p>
+
+        <div id="instructions-android" class="hidden">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Нажми на <b>три точки</b> в правом верхнем углу браузера</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Готово! Иконка появится на главном экране 💕</div></div>
+            <button id="android-native-install" class="install-btn hidden">Установить в 1 клик</button>
+        </div>
+
+        <div id="instructions-ios" class="hidden">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Внизу экрана нажми на кнопку <b>«Поделиться»</b> (квадрат со стрелкой)</div></div>
+            <div class="hint-arrow ios">⬇️</div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Пролистай меню и выбери <b>«На экран “Домой”»</b></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Нажми <b>«Добавить»</b> — иконка появится на экране 💕</div></div>
+        </div>
+
+        <div id="instructions-other" class="hidden">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Открой меню браузера и найди пункт <b>«Добавить на главный экран»</b> или <b>«Установить»</b></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Подтверди — иконка появится на главном экране 💕</div></div>
+        </div>
+
+        <button id="skip-btn" class="install-btn secondary">Продолжить без установки →</button>
+    </div>
+
+    <!-- ЭКРАН 2: Любовь + Новый год -->
+    <div id="love-screen" class="screen hidden">
+        <span class="heart-big">❤️</span>
+        <h2>Это для тебя</h2>
+        <p class="lead" style="margin-bottom:0;">Каждое нажатие — ещё одно признание</p>
+
+        <div id="love-message" class="love-message">Нажми на кнопку 👇</div>
+        <button class="tap-btn" id="tap-btn">Нажми сюда 💖</button>
+
+        <div class="divider"></div>
+
+        <div class="newyear-block">
+            <span class="tree">🎄</span>
+            <h2>До Нового года осталось</h2>
+            <div class="countdown">
+                <div class="countdown-cell"><span class="countdown-num" id="cd-days">0</span><span class="countdown-label">дней</span></div>
+                <div class="countdown-cell"><span class="countdown-num" id="cd-hours">0</span><span class="countdown-label">часов</span></div>
+                <div class="countdown-cell"><span class="countdown-num" id="cd-mins">0</span><span class="countdown-label">минут</span></div>
+                <div class="countdown-cell"><span class="countdown-num" id="cd-secs">0</span><span class="countdown-label">секунд</span></div>
+            </div>
+            <div id="support-message" class="love-message" style="margin:0 0 10px; font-size:16px; color:#666;">Скоро дедлайн? Ты справишься! 🫂</div>
+            <button class="support-btn" id="support-btn">Мне нужна поддержка 🫂</button>
+        </div>
+    </div>
+
+    <div id="reminder" class="banner hidden">
+        Добавь на главный экран, чтобы открывать с иконки <b>💕</b>
+    </div>
+
+    <script>
+        const isStandalone =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true ||
+            document.referrer.includes('android-app://');
+
+        // ===== Признания в любви =====
+        const loveMessages = [
+            "Ты — моя вселенная ✨",
+            "Я так счастлива, что ты у меня есть 💕",
+            "Спасибо, что ты рядом каждый день 🌙",
+            "Ты делаешь мою жизнь лучше просто тем, что существуешь 🌸",
+            "Я люблю тебя больше, чем вчера, но меньше, чем завтра ❤️",
+            "Ты — мой самый любимый человек на свете 💖"
+        ];
+
+        // ===== Поддержка в дедлайн =====
+        const supportMessages = [
+            "Ты умница, у тебя всё получится! 💪",
+            "Дедлайн — это не страшно. Ты справишься! 🌟",
+            "Я верю в тебя больше всех на свете ❤️",
+            "Помни: после дедлайна — Новый год и отдых! 🎄",
+            "Ты уже столько всего сделал, осталось чуть-чуть! ✨",
+            "Не переживай, я рядом. Всё будет хорошо 🫂",
+            "Ты сильнее, чем думаешь. И я горжусь тобой! 🏆"
+        ];
+
+        let loveIndex = 0;
+        let supportIndex = 0;
+
+        const installScreen = document.getElementById('install-screen');
+        const loveScreen = document.getElementById('love-screen');
+        const reminder = document.getElementById('reminder');
+        const loveMessageEl = document.getElementById('love-message');
+        const supportMessageEl = document.getElementById('support-message');
+        const tapBtn = document.getElementById('tap-btn');
+        const supportBtn = document.getElementById('support-btn');
+
+        function showLove() {
+            installScreen.classList.add('hidden');
+            loveScreen.classList.remove('hidden');
+            reminder.classList.add('hidden');
+        }
+
+        if (isStandalone) {
+            showLove();
+        } else {
+            loveScreen.classList.add('hidden');
+            installScreen.classList.remove('hidden');
+            detectPlatform();
+        }
+
+        function detectPlatform() {
+            const ua = navigator.userAgent.toLowerCase();
+            const isIOS = /iphone|ipad|ipod/.test(ua) ||
+                          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /android/.test(ua);
+            if (isIOS) document.getElementById('instructions-ios').classList.remove('hidden');
+            else if (isAndroid) document.getElementById('instructions-android').classList.remove('hidden');
+            else document.getElementById('instructions-other').classList.remove('hidden');
+        }
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('android-native-install');
+            btn.classList.remove('hidden');
+            btn.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                btn.classList.add('hidden');
+            });
+        });
+
+        document.getElementById('skip-btn').addEventListener('click', () => {
+            showLove();
+            setTimeout(() => reminder.classList.remove('hidden'), 3000);
+            setTimeout(() => reminder.classList.add('hidden'), 12000);
+        });
+
+        // Кнопка любви
+        tapBtn.addEventListener('click', () => {
+            loveMessageEl.style.opacity = 0;
+            setTimeout(() => {
+                loveMessageEl.textContent = loveMessages[loveIndex];
+                loveMessageEl.style.opacity = 1;
+                loveIndex = (loveIndex + 1) % loveMessages.length;
+            }, 150);
+            if (navigator.vibrate) navigator.vibrate(40);
+        });
+
+        // Кнопка поддержки
+        supportBtn.addEventListener('click', () => {
+            supportMessageEl.style.opacity = 0;
+            setTimeout(() => {
+                supportMessageEl.textContent = supportMessages[supportIndex];
+                supportMessageEl.style.opacity = 1;
+                supportIndex = (supportIndex + 1) % supportMessages.length;
+            }, 150);
+            if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+        });
+
+        // ===== Счётчик до Нового года =====
+        function getNextNewYear() {
+            const now = new Date();
+            return new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const target = getNextNewYear();
+            let diff = Math.max(0, Math.floor((target - now) / 1000));
+
+            const days = Math.floor(diff / 86400); diff -= days * 86400;
+            const hours = Math.floor(diff / 3600); diff -= hours * 3600;
+            const mins = Math.floor(diff / 60);
+            const secs = diff % 60;
+
+            document.getElementById('cd-days').textContent = days;
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
