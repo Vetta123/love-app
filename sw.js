@@ -1,4 +1,4 @@
-const CACHE_NAME = 'love-app-v1';
+const CACHE_NAME = 'love-app-v8';
 const urlsToCache = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', event => {
