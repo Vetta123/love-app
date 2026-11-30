@@ -3,202 +3,228 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Для тебя ❤️</title>
+    <title>Наша свадьба ❤️</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#e0c3fc">
+    <meta name="theme-color" content="#660000">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Любовь">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Для тебя">
     <link rel="apple-touch-icon" href="icon-192.png">
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Элегантные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         body {
             font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            background-color: #fcfcfc;
             margin: 0;
             min-height: 100vh;
-            padding: 30px 15px;
-            color: #4a4a4a;
-            overflow-y: auto; 
-            overflow-x: hidden;
+            color: #333;
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-
-        .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-        .heart-fly { position: absolute; font-size: 20px; opacity: 0.4; animation: fly 6s linear infinite; }
-        @keyframes fly {
-            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
-            20% { opacity: 0.6; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 24px;
-            padding: 30px 20px;
-            width: 100%;
-            max-width: 400px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-            text-align: center;
-            z-index: 1;
-            animation: fadeIn 0.8s ease;
+            overflow-x: hidden;
         }
 
         .hidden { display: none !important; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        h1 { font-weight: 600; font-size: 24px; margin: 0 0 10px; color: #5e35b1; }
-        h2 { font-weight: 600; font-size: 20px; margin: 0 0 15px; color: #5e35b1; }
-        .lead { font-weight: 300; font-size: 15px; color: #555; margin: 0 0 20px; line-height: 1.6; }
-
-        /* Экран установки */
-        .step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; padding: 12px; background: rgba(255,255,255,0.6); border-radius: 16px; text-align: left; }
-        .step-num { flex-shrink: 0; width: 28px; height: 28px; background: #9575cd; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
-        .step-text { font-size: 14px; line-height: 1.4; }
-        .step-text b { color: #5e35b1; }
+        /* Секции */
+        .section { width: 100%; max-width: 480px; display: flex; flex-direction: column; }
         
-        .install-btn {
-            display: block; width: 100%; padding: 16px;
-            background: linear-gradient(135deg, #9575cd, #7986cb);
-            color: #fff; border: none; border-radius: 18px;
-            font-size: 16px; font-weight: 600; cursor: pointer;
-            margin-top: 15px; box-shadow: 0 8px 20px rgba(149, 117, 205, 0.4);
+        .bg-red { background-color: #660000; color: #fff; }
+        .bg-white { background-color: #fff; color: #333; }
+        .bg-grey { background-color: #f5f5f5; color: #333; }
+
+        .content-padding { padding: 40px 25px; }
+
+        /* Типографика */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; margin: 0; font-weight: 400; }
+        .names { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: #ffcccc; text-align: center; margin-bottom: 10px; }
+        .wedding-day { font-size: 32px; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+        
+        .title { font-size: 26px; text-align: center; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+
+        /* Фото-обложка */
+        .hero-img {
+            width: 100%;
+            height: 400px;
+            background-color: #333;
+            background-image: url('photo.jpg'); /* ТУТ ТВОЕ ФОТО */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 30px;
         }
-        .install-btn.secondary { background: transparent; color: #5e35b1; box-shadow: none; font-weight: 500; font-size: 14px; padding: 12px; margin-top: 10px; }
-        .install-btn:active { transform: scale(0.97); }
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(102,0,0,0.9) 100%);
+        }
+        .hero-text { position: relative; z-index: 2; }
 
-        /* Экран любви */
-        .heart-big { font-size: 70px; text-align: center; animation: beat 1.4s infinite; display: block; margin: 0 0 10px; }
-        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-        
+        /* Календарь */
+        .calendar { width: 100%; text-align: center; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        .calendar th { font-weight: 600; color: #888; padding-bottom: 10px; font-size: 12px; }
+        .calendar td { padding: 8px 0; color: #333; position: relative; }
+        .calendar .active-day { font-weight: bold; color: #660000; font-size: 18px; }
+        .calendar .active-day::after { content: '❤️'; font-size: 10px; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); }
+
+        /* Таймлайн */
+        .timeline { position: relative; margin-top: 20px; padding-left: 20px; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.3); }
+        .timeline-item { position: relative; margin-bottom: 30px; padding-left: 20px; }
+        .timeline-item::before { content: ''; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #660000; }
+        .timeline-time { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 5px; }
+        .timeline-desc { font-size: 13px; font-weight: 300; opacity: 0.8; line-height: 1.4; }
+
+        /* Обратный отсчет */
+        .countdown { display: flex; justify-content: center; gap: 15px; margin: 30px 0; text-align: center; }
+        .cd-box { background: #fff; border: 1px solid #660000; padding: 10px; min-width: 65px; border-radius: 8px; }
+        .cd-num { font-family: 'Playfair Display', serif; font-size: 22px; color: #660000; font-weight: bold; display: block; }
+        .cd-label { font-size: 10px; text-transform: uppercase; color: #888; margin-top: 5px; letter-spacing: 1px; }
+
+        /* Кнопки и блоки любви */
         .tap-btn {
             display: block; width: 100%; padding: 18px;
-            background: linear-gradient(135deg, #ec407a, #d81b60);
-            color: #fff; border: none; border-radius: 20px;
-            font-size: 18px; font-weight: 600; cursor: pointer;
-            box-shadow: 0 10px 25px rgba(236, 64, 122, 0.4);
-            transition: all 0.3s;
+            background-color: #660000; color: #fff;
+            border: none; border-radius: 4px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(102,0,0,0.3);
         }
-        .tap-btn:active { transform: scale(0.95); }
-        
         .love-message {
-            text-align: center; font-size: 20px; font-weight: 600;
-            color: #d81b60; min-height: 60px;
+            text-align: center; font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 20px; color: #660000; min-height: 60px;
             display: flex; align-items: center; justify-content: center;
-            margin: 20px 0; padding: 0 10px; transition: opacity 0.3s;
-        }
-
-        /* Красивая цитата вместо таймера */
-        .quote-block {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.5);
-            font-style: italic;
-            color: #5e35b1;
-            font-size: 15px;
-            line-height: 1.5;
-            animation: pulseGlow 3s infinite alternate;
-        }
-        @keyframes pulseGlow {
-            0% { opacity: 0.7; }
-            100% { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.8); }
+            margin: 20px 0; transition: opacity 0.3s;
         }
 
         /* Конверт */
-        .envelope-container { margin-top: 20px; cursor: pointer; transition: transform 0.3s; }
-        .envelope-container:active { transform: scale(0.95); }
-        .envelope { font-size: 60px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        
+        .envelope-container { text-align: center; cursor: pointer; margin-top: 15px; }
+        .envelope { font-size: 50px; display: inline-block; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         .letter-content {
-            background: #fff9f0;
-            border-radius: 16px;
-            padding: 20px;
-            margin-top: 15px;
-            text-align: left;
-            font-size: 15px;
-            line-height: 1.6;
-            color: #4a4a4a;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            display: none;
-            animation: openLetter 0.6s ease;
-        }
-        @keyframes openLetter {
-            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            background: #fff; border: 1px solid #eee;
+            padding: 25px; margin-top: 20px; text-align: left;
+            font-size: 14px; line-height: 1.8; color: #444;
+            display: none; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
-        /* Блок с секретом */
-        .secret-box { background: rgba(255, 255, 255, 0.2); border: 2px dashed #9575cd; border-radius: 20px; padding: 20px; transition: all 0.5s; }
-        .secret-box.unlocked { background: linear-gradient(135deg, #fff, #f3e5f5); border: 2px solid #ce93d8; box-shadow: 0 0 20px rgba(206, 147, 216, 0.6); }
-        .lock-icon { font-size: 40px; margin-bottom: 10px; display: block; }
-        .secret-text { font-size: 14px; color: #555; line-height: 1.5; }
+        /* Секрет */
+        .secret-box { border: 1px dashed #660000; padding: 25px; text-align: center; background: #fff; }
+        .secret-box.unlocked { background: #660000; color: #fff; border: none; }
         
-        .banner { position: fixed; bottom: 20px; left: 15px; right: 15px; max-width: 400px; margin: 0 auto; background: #333; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 13px; text-align: center; z-index: 100; opacity: 0.9; }
+        /* Установка */
+        .step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; padding: 15px; background: #f9f9f9; border-radius: 8px; text-align: left; }
+        .step-num { flex-shrink: 0; width: 24px; height: 24px; background: #660000; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+        .step-text { font-size: 14px; line-height: 1.4; }
+        
+        .banner { position: fixed; bottom: 20px; left: 15px; right: 15px; max-width: 400px; margin: 0 auto; background: #333; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; text-align: center; z-index: 100; }
     </style>
 </head>
 <body>
 
-    <div class="floating-hearts" id="bg-hearts"></div>
-
     <!-- ЭКРАН 1: Установка -->
-    <div id="install-screen" class="glass-card hidden">
-        <h1>Привет, солнышко ❤️</h1>
-        <p class="lead">Это маленький подарок, сделанный специально для тебя.<br>Добавь его на главный экран телефона — и оно всегда будет под рукой.</p>
+    <div id="install-screen" class="section bg-white hidden">
+        <div class="content-padding">
+            <h2 class="title">Добро пожаловать ❤️</h2>
+            <p style="text-align: center; font-size: 15px; margin-bottom: 25px; line-height: 1.6;">Это наше личное приложение.<br>Добавь его на главный экран телефона, чтобы оно всегда было под рукой.</p>
 
-        <div id="instructions-android" class="hidden">
-            <div class="step"><div class="step-num">1</div><div class="step-text">Нажми на <b>три точки</b> в правом верхнем углу браузера</div></div>
-            <div class="step"><div class="step-num">2</div><div class="step-text">Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></div></div>
-            <div class="step"><div class="step-num">3</div><div class="step-text">Готово! Иконка появится на главном экране 💕</div></div>
-            <button id="android-native-install" class="install-btn hidden">Установить в 1 клик</button>
+            <div id="instructions-android" class="hidden">
+                <div class="step"><div class="step-num">1</div><div class="step-text">Нажми на <b>три точки</b> в правом верхнем углу браузера</div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-text">Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></div></div>
+                <button id="android-native-install" class="tap-btn hidden" style="margin-top: 15px;">Установить в 1 клик</button>
+            </div>
+
+            <div id="instructions-ios" class="hidden">
+                <div class="step"><div class="step-num">1</div><div class="step-text">Внизу экрана нажми на кнопку <b>«Поделиться»</b> (квадрат со стрелкой)</div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-text">Пролистай меню и выбери <b>«На экран “Домой”»</b></div></div>
+            </div>
+
+            <div id="instructions-other" class="hidden">
+                <div class="step"><div class="step-num">1</div><div class="step-text">Открой меню браузера и найди пункт <b>«Добавить на главный экран»</b></div></div>
+            </div>
+
+            <button id="skip-btn" style="background: none; border: none; color: #888; width: 100%; margin-top: 20px; text-decoration: underline; cursor: pointer;">Продолжить в браузере</button>
         </div>
-
-        <div id="instructions-ios" class="hidden">
-            <div class="step"><div class="step-num">1</div><div class="step-text">Внизу экрана нажми на кнопку <b>«Поделиться»</b> (квадрат со стрелкой)</div></div>
-            <div class="step"><div class="step-num">2</div><div class="step-text">Пролистай меню и выбери <b>«На экран “Домой”»</b></div></div>
-            <div class="step"><div class="step-num">3</div><div class="step-text">Нажми <b>«Добавить»</b> — иконка появится на экране 💕</div></div>
-        </div>
-
-        <div id="instructions-other" class="hidden">
-            <div class="step"><div class="step-num">1</div><div class="step-text">Открой меню браузера и найди пункт <b>«Добавить на главный экран»</b></div></div>
-        </div>
-
-        <button id="skip-btn" class="install-btn secondary">Продолжить без установки →</button>
     </div>
 
-    <!-- ЭКРАН 2: Любовь -->
-    <div id="love-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
+    <!-- ЭКРАН 2: Приложение -->
+    <div id="love-screen" class="section hidden">
         
-        <!-- Блок 1: Приветствие и признания -->
-        <div class="glass-card">
-            <span class="heart-big">❤️</span>
-            <h1>Мой любимый жених</h1>
-            <p class="lead">Ты — мое солнышко. Каждое нажатие на кнопку — это ещё одно признание в любви.</p>
-            <div id="love-message" class="love-message">Нажми на кнопку 👇</div>
-            <button class="tap-btn" id="tap-btn">Признаться в любви 💖</button>
-
-            <!-- Красивая цитата -->
-            <div class="quote-block">
-                «Ты — мой самый родной человек.<br>Я всегда рядом.»
+        <!-- Секция 1: Обложка -->
+        <div class="hero-img">
+            <div class="hero-text">
+                <div class="names">Анастасия & Любимый</div>
+                <div class="wedding-day">Wedding Day</div>
             </div>
         </div>
 
-        <!-- Блок 2: Письмо-конверт -->
-        <div class="glass-card">
-            <h2>У меня для тебя письмо 💌</h2>
+        <!-- Секция 2: Календарь и Отсчет -->
+        <div class="bg-white content-padding">
+            <h2 class="title">Дата торжества</h2>
+            <p style="text-align: center; font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 10px;">Июнь | 2026</p>
+            
+            <table class="calendar">
+                <tr><th>ПН</th><th>ВТ</th><th>СР</th><th>ЧТ</th><th>ПТ</th><th>СБ</th><th>ВС</th></tr>
+                <tr><td>1</td><td>2</td><td class="active-day">3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+                <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+                <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
+
+            <div class="countdown">
+                <div class="cd-box"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Дней</span></div>
+                <div class="cd-box"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Часов</span></div>
+                <div class="cd-box"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">Минут</span></div>
+            </div>
+        </div>
+
+        <!-- Секция 3: Признания -->
+        <div class="bg-grey content-padding">
+            <h2 class="title">Признания для тебя</h2>
+            <div id="love-message" class="love-message">Нажми на кнопку 👇</div>
+            <button class="tap-btn" id="tap-btn">Сказать важное 💖</button>
+        </div>
+
+        <!-- Секция 4: Таймлайн -->
+        <div class="bg-red content-padding">
+            <h2 class="title" style="border-bottom-color: rgba(255,255,255,0.2);">Timing</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">16:00</div>
+                    <div class="timeline-desc">Торжественная церемония. Объединение сердец в изысканной атмосфере.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:00</div>
+                    <div class="timeline-desc">Фотосессия. Запечатление незабываемых мгновений.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">18:00</div>
+                    <div class="timeline-desc">Гала-ужин. Изысканные вкусы и утонченные тосты.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">21:00</div>
+                    <div class="timeline-desc">Начало вечера танцев и праздничного настроения.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция 5: Письмо -->
+        <div class="bg-white content-padding">
+            <h2 class="title">Письмо для тебя</h2>
             <div class="envelope-container" id="envelope">
-                <span class="envelope">✉️</span>
-                <p class="lead" style="margin-bottom:0;">Нажми, чтобы открыть</p>
+                <span class="envelope">💌</span>
+                <p style="font-size: 12px; color: #888; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;">Нажми, чтобы открыть</p>
             </div>
             <div class="letter-content" id="letter">
                 «Привет, мое солнышко. Я пишу это, чтобы ты точно знал и никогда не забывал: что бы ни случилось в этом огромном мире, я всегда на твоей стороне. Я вижу, как много ты делаешь, как стараешься решить все вопросы, как берешь на себя ответственность. Я знаю, как это бывает тяжело. И я хочу, чтобы ты знал — я тобой бесконечно горжусь. Ты мой герой.
@@ -211,25 +237,24 @@
             </div>
         </div>
 
-        <!-- Блок 3: Секретный Новый Год -->
-        <div class="glass-card">
-            <h2>Тут спрятан секрет 🎁</h2>
+        <!-- Секция 6: Секрет -->
+        <div class="bg-grey content-padding" style="padding-bottom: 60px;">
             <div class="secret-box" id="secret-box">
-                <span class="lock-icon" id="lock-icon">🔒</span>
-                <div class="secret-text" id="secret-text">
-                    Эта коробочка откроется только <b>31 декабря</b>.<br>Загляни сюда в Новогоднюю ночь!
+                <span id="lock-icon" style="font-size: 30px; display: block; margin-bottom: 15px;">🔒</span>
+                <div id="secret-text">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 10px;">Секрет</h3>
+                    <p style="font-size: 13px; color: #666; line-height: 1.5;">Эта коробочка откроется только <b>31 декабря</b>.<br>Загляни сюда в Новогоднюю ночь!</p>
                 </div>
                 <div id="secret-content" class="hidden">
-                    <h2 style="color: #d81b60; margin-bottom: 10px;">С Новым годом, любимый! 🎄</h2>
-                    <p class="lead">Спасибо, что был рядом весь этот год. Я очень счастлива, что ты мой жених. Пусть следующий год принесет нам много радости! 💕</p>
-                    <div style="font-size: 30px;">🎉 🥂 ✨</div>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 10px;">С Новым годом, любимый! 🎄</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Спасибо, что был рядом весь этот год. Я очень счастлива, что ты мой жених. Пусть следующий год принесет нам много радости! 💕</p>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <div id="reminder" class="banner hidden">Добавь на главный экран, чтобы открывать с иконки 💕</div>
+    <div id="reminder" class="banner hidden">Добавь на главный экран, чтобы открывать с иконки</div>
 
     <script>
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -301,7 +326,7 @@
             if (navigator.vibrate) navigator.vibrate(40);
         });
 
-        // ===== ЛОГИКА КОНВЕРТА =====
+        // Конверт
         const envelope = document.getElementById('envelope');
         const letter = document.getElementById('letter');
         let isLetterOpen = false;
@@ -309,42 +334,46 @@
         envelope.addEventListener('click', () => {
             if (!isLetterOpen) {
                 letter.style.display = 'block';
-                envelope.querySelector('.envelope').textContent = '💌';
-                envelope.querySelector('.lead').textContent = 'Нажми, чтобы закрыть';
+                envelope.querySelector('.envelope').textContent = '📜';
+                envelope.querySelector('p').textContent = 'Нажми, чтобы закрыть';
                 isLetterOpen = true;
-                if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
             } else {
                 letter.style.display = 'none';
-                envelope.querySelector('.envelope').textContent = '✉️';
-                envelope.querySelector('.lead').textContent = 'Нажми, чтобы открыть';
+                envelope.querySelector('.envelope').textContent = '💌';
+                envelope.querySelector('p').textContent = 'Нажми, чтобы открыть';
                 isLetterOpen = false;
             }
         });
 
-        // ===== ЛОГИКА СЕКРЕТА (31 ДЕКАБРЯ) =====
+        // Обратный отсчет до 3 июня 2026
+        function updateCountdown() {
+            const targetDate = new Date("2026-06-03T00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('cd-days').textContent = days;
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Секрет
         function checkSecretDate() {
             const now = new Date();
-            const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) || 
-                              (now.getMonth() === 0 && now.getDate() === 1);
-
+            const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() === 1);
             if (isNewYear) {
                 document.getElementById('secret-box').classList.add('unlocked');
                 document.getElementById('lock-icon').classList.add('hidden');
                 document.getElementById('secret-text').classList.add('hidden');
                 document.getElementById('secret-content').classList.remove('hidden');
             }
-        }
-
-        // Парящие сердечки
-        const bgHearts = document.getElementById('bg-hearts');
-        for (let i = 0; i < 15; i++) {
-            let heart = document.createElement('div');
-            heart.className = 'heart-fly';
-            heart.innerHTML = '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
-            heart.style.animationDelay = Math.random() * 5 + 's';
-            bgHearts.appendChild(heart);
         }
 
         if ('serviceWorker' in navigator) {
