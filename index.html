@@ -74,19 +74,13 @@
         h2 { font-weight: 600; font-size: 20px; margin: 0 0 15px; color: var(--text-white); }
         .lead { font-weight: 300; font-size: 14px; color: var(--text-muted); margin: 0 0 20px; line-height: 1.6; }
 
-        /* Красивая анимация вместо фото */
+        /* Красивая анимация */
         .visual-header {
-            position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative; width: 140px; height: 140px;
+            margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
         }
         .ring-1, .ring-2 {
-            position: absolute;
-            border-radius: 50%;
+            position: absolute; border-radius: 50%;
             border: 2px solid var(--red-bright);
             box-shadow: 0 0 20px var(--red-bright), inset 0 0 20px var(--red-bright);
         }
@@ -94,10 +88,7 @@
         .ring-2 { width: 80%; height: 80%; animation: pulseRing 2s infinite alternate-reverse; border-color: rgba(255,255,255,0.5); box-shadow: 0 0 15px rgba(255,255,255,0.5); }
         .heart-center { font-size: 50px; z-index: 2; animation: beat 1.4s infinite; filter: drop-shadow(0 0 10px var(--red-bright)); }
 
-        @keyframes pulseRing {
-            0% { transform: scale(0.9); opacity: 0.5; }
-            100% { transform: scale(1.05); opacity: 1; }
-        }
+        @keyframes pulseRing { 0% { transform: scale(0.9); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 1; } }
         @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
         /* Кнопки */
@@ -107,8 +98,7 @@
             border: 1px solid var(--red-bright); border-radius: 12px;
             font-size: 16px; font-weight: 600; cursor: pointer;
             box-shadow: inset 0 0 15px rgba(202, 8, 8, 0.1), 0 0 10px rgba(202, 8, 8, 0.2);
-            transition: all 0.3s;
-            margin-top: 10px;
+            transition: all 0.3s; margin-top: 10px;
         }
         .tap-btn:active { background: var(--red-bright); box-shadow: 0 0 20px var(--red-bright); transform: scale(0.98); }
 
@@ -119,12 +109,7 @@
         .step-text b { color: var(--text-white); }
 
         /* Экран любви */
-        .love-message {
-            text-align: center; font-size: 18px; font-weight: 400;
-            color: var(--text-white); min-height: 50px;
-            display: flex; align-items: center; justify-content: center;
-            margin: 15px 0; padding: 0 10px; transition: opacity 0.3s;
-        }
+        .love-message { text-align: center; font-size: 18px; font-weight: 400; color: var(--text-white); min-height: 50px; display: flex; align-items: center; justify-content: center; margin: 15px 0; padding: 0 10px; transition: opacity 0.3s; }
 
         /* Календарь */
         .calendar { width: 100%; text-align: center; border-collapse: collapse; margin: 15px 0; font-size: 13px; }
@@ -138,11 +123,7 @@
 
         /* МИНИ-ИГРА */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; }
-        .game-cell {
-            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
-            border-radius: 12px; height: 60px; display: flex; align-items: center; justify-content: center;
-            font-size: 24px; cursor: pointer; transition: all 0.3s;
-        }
+        .game-cell { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; transition: all 0.3s; }
         .game-cell:active { background: rgba(202, 8, 8, 0.2); }
         .game-cell.found { background: var(--red-bright); box-shadow: 0 0 15px var(--red-bright); }
         .game-cell.miss { background: rgba(255,255,255,0.02); opacity: 0.3; pointer-events: none; }
@@ -151,18 +132,22 @@
         .hug-btn { background: linear-gradient(135deg, #ca0808, #ff4d4d); border: none; box-shadow: 0 0 15px #ca0808; font-size: 18px; padding: 18px; }
         .hug-message { font-size: 16px; color: #fff; margin-top: 15px; font-weight: 600; display: none; animation: fadeIn 0.5s; }
 
+        /* Слайдер любви */
+        .slider-container { margin: 20px 0; }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]:focus { outline: none; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 8px; cursor: pointer; background: rgba(255,255,255,0.1); border-radius: 5px; border: 1px solid var(--glass-border); }
+        input[type=range]::-webkit-slider-thumb { height: 24px; width: 24px; border-radius: 50%; background: var(--red-bright); cursor: pointer; -webkit-appearance: none; margin-top: -9px; box-shadow: 0 0 10px var(--red-bright); }
+        input[type=range]::-moz-range-track { width: 100%; height: 8px; cursor: pointer; background: rgba(255,255,255,0.1); border-radius: 5px; border: 1px solid var(--glass-border); }
+        input[type=range]::-moz-range-thumb { height: 24px; width: 24px; border-radius: 50%; background: var(--red-bright); cursor: pointer; border: none; box-shadow: 0 0 10px var(--red-bright); }
+
         /* Конверт */
         .envelope-container { margin-top: 15px; cursor: pointer; transition: transform 0.3s; }
         .envelope-container:active { transform: scale(0.95); }
         .envelope { font-size: 50px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         
-        .letter-content {
-            background: rgba(0, 0, 0, 0.4); border: 1px solid var(--glass-border);
-            border-radius: 16px; padding: 20px; margin-top: 15px; text-align: left;
-            font-size: 14px; line-height: 1.7; color: var(--text-white);
-            display: none; animation: openLetter 0.6s ease;
-        }
+        .letter-content { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; margin-top: 15px; text-align: left; font-size: 14px; line-height: 1.7; color: var(--text-white); display: none; animation: openLetter 0.6s ease; }
         @keyframes openLetter { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         /* Секрет */
@@ -201,12 +186,10 @@
     <!-- ЭКРАН 2: Любовь -->
     <div id="love-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
         
-        <!-- Блок 1: Приветствие (с анимацией вместо фото) -->
+        <!-- Блок 1: Приветствие -->
         <div class="glass-card">
             <div class="visual-header">
-                <div class="ring-1"></div>
-                <div class="ring-2"></div>
-                <div class="heart-center">❤️</div>
+                <div class="ring-1"></div><div class="ring-2"></div><div class="heart-center">❤️</div>
             </div>
             <h1>Мой любимый</h1>
             <p class="lead">Ты — мое солнышко. Каждое нажатие на кнопку — это ещё одно признание.</p>
@@ -244,14 +227,24 @@
             <div id="hug-message" class="hug-message">Я всегда рядом. Крепко обнимаю тебя! ❤️</div>
         </div>
 
-        <!-- Блок 5: За что я тебя люблю -->
+        <!-- Блок 5: Слайдер любви -->
+        <div class="glass-card">
+            <h2>Измерь мою любовь 📏</h2>
+            <p class="lead">Подвигай ползунок вправо, чтобы узнать результат.</p>
+            <div class="slider-container">
+                <input type="range" id="love-slider" min="0" max="100" value="0">
+            </div>
+            <div id="slider-result" class="reason-text" style="font-size: 18px; font-weight: 600; color: var(--red-bright);">0%</div>
+        </div>
+
+        <!-- Блок 6: За что я тебя люблю -->
         <div class="glass-card">
             <h2>За что я тебя люблю</h2>
             <div id="reason-text" class="reason-text">Нажми, чтобы узнать 👇</div>
             <button class="tap-btn" id="reason-btn">Узнать причину ✨</button>
         </div>
 
-        <!-- Блок 6: Смешные обещания -->
+        <!-- Блок 7: Смешные обещания -->
         <div class="glass-card">
             <h2>Мои забавные обещания 🤪</h2>
             <p class="lead">Что я готова сделать ради тебя (честно-честно)</p>
@@ -259,7 +252,7 @@
             <button class="tap-btn" id="funny-btn" style="border-color: #ffcc00; box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.1), 0 0 10px rgba(255, 204, 0, 0.2);">Получить обещание 🤞</button>
         </div>
 
-        <!-- Блок 7: Письмо -->
+        <!-- Блок 8: Письмо -->
         <div class="glass-card">
             <h2>У меня для тебя письмо 💌</h2>
             <div class="envelope-container" id="envelope">
@@ -277,7 +270,7 @@
             </div>
         </div>
 
-        <!-- Блок 8: Секрет -->
+        <!-- Блок 9: Секрет -->
         <div class="glass-card" style="margin-bottom: 60px;">
             <h2>Тут спрятан секрет 🎁</h2>
             <div class="secret-box" id="secret-box">
@@ -420,14 +413,9 @@
             for(let i=0; i<10; i++) {
                 let h = document.createElement('div');
                 h.innerHTML = '❤️';
-                h.style.position = 'fixed';
-                h.style.left = '50%';
-                h.style.top = '50%';
-                h.style.fontSize = '30px';
-                h.style.pointerEvents = 'none';
-                h.style.zIndex = '9999';
-                h.style.transition = 'all 1s ease-out';
-                document.body.appendChild(h);
+                h.style.position = 'fixed'; h.style.left = '50%'; h.style.top = '50%';
+                h.style.fontSize = '30px'; h.style.pointerEvents = 'none'; h.style.zIndex = '9999';
+                h.style.transition = 'all 1s ease-out'; document.body.appendChild(h);
                 
                 setTimeout(() => {
                     let x = (Math.random() - 0.5) * 300;
@@ -435,8 +423,21 @@
                     h.style.transform = `translate(${x}px, ${y}px) scale(0)`;
                     h.style.opacity = '0';
                 }, 10);
-
                 setTimeout(() => h.remove(), 1000);
+            }
+        });
+
+        // --- СЛАЙДЕР ЛЮБВИ ---
+        const slider = document.getElementById('love-slider');
+        const sliderResult = document.getElementById('slider-result');
+        
+        slider.addEventListener('input', function() {
+            if (this.value < 100) {
+                sliderResult.textContent = this.value + '%';
+            } else {
+                // Если дошел до 100%
+                sliderResult.innerHTML = "ОШИБКА: ПЕРЕПОЛНЕНИЕ ❤️<br><span style='font-size: 14px; font-style: normal;'>Любовь не измерить цифрами!</span>";
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
             }
         });
 
