@@ -74,6 +74,32 @@
         h2 { font-weight: 600; font-size: 20px; margin: 0 0 15px; color: var(--text-white); }
         .lead { font-weight: 300; font-size: 14px; color: var(--text-muted); margin: 0 0 20px; line-height: 1.6; }
 
+        /* Красивая анимация вместо фото */
+        .visual-header {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ring-1, .ring-2 {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--red-bright);
+            box-shadow: 0 0 20px var(--red-bright), inset 0 0 20px var(--red-bright);
+        }
+        .ring-1 { width: 100%; height: 100%; animation: pulseRing 2s infinite alternate; }
+        .ring-2 { width: 80%; height: 80%; animation: pulseRing 2s infinite alternate-reverse; border-color: rgba(255,255,255,0.5); box-shadow: 0 0 15px rgba(255,255,255,0.5); }
+        .heart-center { font-size: 50px; z-index: 2; animation: beat 1.4s infinite; filter: drop-shadow(0 0 10px var(--red-bright)); }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
         /* Кнопки */
         .tap-btn {
             display: block; width: 100%; padding: 16px;
@@ -93,9 +119,6 @@
         .step-text b { color: var(--text-white); }
 
         /* Экран любви */
-        .heart-big { font-size: 60px; text-align: center; display: block; margin: 0 0 10px; filter: drop-shadow(0 0 15px var(--red-bright)); animation: beat 1.4s infinite; }
-        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-        
         .love-message {
             text-align: center; font-size: 18px; font-weight: 400;
             color: var(--text-white); min-height: 50px;
@@ -110,10 +133,10 @@
         .calendar .active-day { font-weight: 600; color: var(--red-bright); font-size: 16px; text-shadow: 0 0 10px var(--red-bright); }
         .calendar .active-day::after { content: '❤️'; font-size: 8px; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); }
 
-        /* Текст (причины, идеи, обещания) */
+        /* Текст (причины, обещания) */
         .reason-text { font-size: 15px; color: var(--text-white); min-height: 45px; display: flex; align-items: center; justify-content: center; font-style: italic; transition: opacity 0.3s; margin-top: 10px; text-align: center; }
 
-        /* МИНИ-ИГРА: Найди сердечко */
+        /* МИНИ-ИГРА */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; }
         .game-cell {
             background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
@@ -178,9 +201,13 @@
     <!-- ЭКРАН 2: Любовь -->
     <div id="love-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
         
-        <!-- Блок 1: Приветствие -->
+        <!-- Блок 1: Приветствие (с анимацией вместо фото) -->
         <div class="glass-card">
-            <span class="heart-big">❤️</span>
+            <div class="visual-header">
+                <div class="ring-1"></div>
+                <div class="ring-2"></div>
+                <div class="heart-center">❤️</div>
+            </div>
             <h1>Мой любимый</h1>
             <p class="lead">Ты — мое солнышко. Каждое нажатие на кнопку — это ещё одно признание.</p>
             <div id="love-message" class="love-message">Нажми на кнопку 👇</div>
@@ -224,14 +251,7 @@
             <button class="tap-btn" id="reason-btn">Узнать причину ✨</button>
         </div>
 
-        <!-- Блок 6: Рандомайзер (Что поделаем?) -->
-        <div class="glass-card">
-            <h2>Чем займемся?</h2>
-            <div id="date-idea" class="reason-text" style="font-size: 18px; font-weight: 600; color: var(--red-bright);">Нажми на кубик 👇</div>
-            <button class="tap-btn" id="date-btn">Бросить кубик 🎲</button>
-        </div>
-
-        <!-- Блок 7: Смешные обещания (НОВЫЙ БЛОК) -->
+        <!-- Блок 6: Смешные обещания -->
         <div class="glass-card">
             <h2>Мои забавные обещания 🤪</h2>
             <p class="lead">Что я готова сделать ради тебя (честно-честно)</p>
@@ -239,7 +259,7 @@
             <button class="tap-btn" id="funny-btn" style="border-color: #ffcc00; box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.1), 0 0 10px rgba(255, 204, 0, 0.2);">Получить обещание 🤞</button>
         </div>
 
-        <!-- Блок 8: Письмо -->
+        <!-- Блок 7: Письмо -->
         <div class="glass-card">
             <h2>У меня для тебя письмо 💌</h2>
             <div class="envelope-container" id="envelope">
@@ -257,7 +277,7 @@
             </div>
         </div>
 
-        <!-- Блок 9: Секрет -->
+        <!-- Блок 8: Секрет -->
         <div class="glass-card" style="margin-bottom: 60px;">
             <h2>Тут спрятан секрет 🎁</h2>
             <div class="secret-box" id="secret-box">
@@ -303,18 +323,6 @@
         ];
         let reasonIndex = 0;
 
-        const dateIdeas = [
-            "Заказать пиццу и смотреть кино 🍕",
-            "Устроить друг другу массаж 💆‍♂️",
-            "Пойти на долгую прогулку 🚶‍♂️",
-            "Просто обниматься весь вечер 🫂",
-            "Приготовить что-то вкусное вместе 🍳",
-            "Устроить домашний spa-вечер 🛁",
-            "Поиграть в настолки 🎲",
-            "Поехать куда глаза глядят 🚗"
-        ];
-
-        // Смешные обещания
         const funnyPromises = [
             "Обещаю отдавать тебе последний кусочек пиццы... ну, или хотя бы делиться! 🍕",
             "Обещаю смеяться над твоими шутками, даже когда они максимально плоские 😂",
@@ -392,18 +400,6 @@
             if (navigator.vibrate) navigator.vibrate(40);
         });
 
-        document.getElementById('date-btn').addEventListener('click', () => {
-            const el = document.getElementById('date-idea');
-            el.style.opacity = 0;
-            setTimeout(() => {
-                const rand = Math.floor(Math.random() * dateIdeas.length);
-                el.textContent = dateIdeas[rand];
-                el.style.opacity = 1;
-            }, 150);
-            if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
-        });
-
-        // Смешные обещания
         document.getElementById('funny-btn').addEventListener('click', () => {
             const el = document.getElementById('funny-text');
             el.style.opacity = 0;
