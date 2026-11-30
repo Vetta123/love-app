@@ -11,7 +11,6 @@
     <meta name="apple-mobile-web-app-title" content="Любовь">
     <link rel="apple-touch-icon" href="icon-192.png">
     
-    <!-- Красивые шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
@@ -19,13 +18,11 @@
         
         body {
             font-family: 'Montserrat', sans-serif;
-            /* Нежный градиент как на референсе */
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             margin: 0;
             min-height: 100vh;
             padding: 30px 15px;
             color: #4a4a4a;
-            /* Позволяем странице скроллиться */
             overflow-y: auto; 
             overflow-x: hidden;
             display: flex;
@@ -33,7 +30,6 @@
             align-items: center;
         }
 
-        /* Парящие сердечки на фоне */
         .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
         .heart-fly { position: absolute; font-size: 20px; opacity: 0.4; animation: fly 6s linear infinite; }
         @keyframes fly {
@@ -42,7 +38,6 @@
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
 
-        /* Эффект стекла для блоков */
         .glass-card {
             background: rgba(255, 255, 255, 0.4);
             backdrop-filter: blur(12px);
@@ -66,7 +61,7 @@
         h2 { font-weight: 600; font-size: 20px; margin: 0 0 15px; color: #5e35b1; }
         .lead { font-weight: 300; font-size: 15px; color: #555; margin: 0 0 20px; line-height: 1.6; }
 
-        /* Экран установки (оставили логику) */
+        /* Экран установки */
         .step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; padding: 12px; background: rgba(255,255,255,0.6); border-radius: 16px; text-align: left; }
         .step-num { flex-shrink: 0; width: 28px; height: 28px; background: #9575cd; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
         .step-text { font-size: 14px; line-height: 1.4; }
@@ -103,29 +98,57 @@
             margin: 20px 0; padding: 0 10px; transition: opacity 0.3s;
         }
 
-        /* Блок с секретом */
-        .secret-box {
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px dashed #9575cd;
-            border-radius: 20px;
+        /* Красивая цитата вместо таймера */
+        .quote-block {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.5);
+            font-style: italic;
+            color: #5e35b1;
+            font-size: 15px;
+            line-height: 1.5;
+            animation: pulseGlow 3s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.8); }
+        }
+
+        /* Конверт */
+        .envelope-container { margin-top: 20px; cursor: pointer; transition: transform 0.3s; }
+        .envelope-container:active { transform: scale(0.95); }
+        .envelope { font-size: 60px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .letter-content {
+            background: #fff9f0;
+            border-radius: 16px;
             padding: 20px;
-            transition: all 0.5s;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a4a4a;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+            animation: openLetter 0.6s ease;
         }
-        .secret-box.unlocked {
-            background: linear-gradient(135deg, #fff, #f3e5f5);
-            border: 2px solid #ce93d8;
-            box-shadow: 0 0 20px rgba(206, 147, 216, 0.6);
+        @keyframes openLetter {
+            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
+
+        /* Блок с секретом */
+        .secret-box { background: rgba(255, 255, 255, 0.2); border: 2px dashed #9575cd; border-radius: 20px; padding: 20px; transition: all 0.5s; }
+        .secret-box.unlocked { background: linear-gradient(135deg, #fff, #f3e5f5); border: 2px solid #ce93d8; box-shadow: 0 0 20px rgba(206, 147, 216, 0.6); }
         .lock-icon { font-size: 40px; margin-bottom: 10px; display: block; }
         .secret-text { font-size: 14px; color: #555; line-height: 1.5; }
         
-        /* Плашка */
         .banner { position: fixed; bottom: 20px; left: 15px; right: 15px; max-width: 400px; margin: 0 auto; background: #333; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 13px; text-align: center; z-index: 100; opacity: 0.9; }
     </style>
 </head>
 <body>
 
-    <!-- Фон с сердечками -->
     <div class="floating-hearts" id="bg-hearts"></div>
 
     <!-- ЭКРАН 1: Установка -->
@@ -153,19 +176,42 @@
         <button id="skip-btn" class="install-btn secondary">Продолжить без установки →</button>
     </div>
 
-    <!-- ЭКРАН 2: Любовь (длинный и с секретом) -->
+    <!-- ЭКРАН 2: Любовь -->
     <div id="love-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
         
-        <!-- Блок 1: Приветствие -->
+        <!-- Блок 1: Приветствие и признания -->
         <div class="glass-card">
             <span class="heart-big">❤️</span>
             <h1>Мой любимый жених</h1>
-            <p class="lead">Ты — мое солнышко. Каждое нажатие на кнопку — это ещё одно признание в любви, которое я хочу тебе сказать.</p>
+            <p class="lead">Ты — мое солнышко. Каждое нажатие на кнопку — это ещё одно признание в любви.</p>
             <div id="love-message" class="love-message">Нажми на кнопку 👇</div>
             <button class="tap-btn" id="tap-btn">Признаться в любви 💖</button>
+
+            <!-- Красивая цитата -->
+            <div class="quote-block">
+                «Ты — мой самый родной человек.<br>Я всегда рядом.»
+            </div>
         </div>
 
-        <!-- Блок 2: Секретный Новый Год -->
+        <!-- Блок 2: Письмо-конверт -->
+        <div class="glass-card">
+            <h2>У меня для тебя письмо 💌</h2>
+            <div class="envelope-container" id="envelope">
+                <span class="envelope">✉️</span>
+                <p class="lead" style="margin-bottom:0;">Нажми, чтобы открыть</p>
+            </div>
+            <div class="letter-content" id="letter">
+                «Привет, мое солнышко. Я пишу это, чтобы ты точно знал и никогда не забывал: что бы ни случилось в этом огромном мире, я всегда на твоей стороне. Я вижу, как много ты делаешь, как стараешься решить все вопросы, как берешь на себя ответственность. Я знаю, как это бывает тяжело. И я хочу, чтобы ты знал — я тобой бесконечно горжусь. Ты мой герой.
+                <br><br>
+                Если тебе когда-нибудь станет грустно, тяжело или просто захочется выдохнуть — просто открой это письмо и вспомни: у тебя есть я. Рядом со мной ты можешь быть собой. Ты можешь быть уставшим, задумчивым, можешь злиться или грустить — я все равно буду любить тебя еще сильнее. Ты не обязан быть сильным 24/7, потому что теперь мы одна команда, и я всегда подставлю свое плечо. Ты — моя самая большая ценность и моя опора.
+                <br><br>
+                Я так благодарна судьбе за то, что встретила тебя. Ты делаешь меня счастливой каждый день, даже через мелочи: твоя улыбка, твоя поддержка, наши вечерние разговоры — это то, без чего я уже не представляю свою жизнь. А когда я думаю о нашем с тобой будущем и о нашей свадьбе, мое сердце переполняется радостью. Я так хочу пройти с тобой рука об руку всю жизнь.
+                <br><br>
+                Спасибо тебе за то, что ты выбрал меня. За твое терпение, за твою заботу и за твою любовь. Я тебя очень сильно люблю, мой любимый жених. 🫂»
+            </div>
+        </div>
+
+        <!-- Блок 3: Секретный Новый Год -->
         <div class="glass-card">
             <h2>Тут спрятан секрет 🎁</h2>
             <div class="secret-box" id="secret-box">
@@ -188,7 +234,6 @@
     <script>
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-        // ===== Признания (с добавленными словами) =====
         const loveMessages = [
             "Ты — мой любимый человек ✨",
             "Я так счастлива, что ты мой жених 💍",
@@ -209,7 +254,7 @@
             installScreen.classList.add('hidden');
             loveScreen.classList.remove('hidden');
             reminder.classList.add('hidden');
-            checkSecretDate(); // Проверяем дату при запуске
+            checkSecretDate();
         }
 
         if (isStandalone) {
@@ -246,7 +291,6 @@
             setTimeout(() => reminder.classList.add('hidden'), 10000);
         });
 
-        // Кнопка любви
         tapBtn.addEventListener('click', () => {
             loveMessageEl.style.opacity = 0;
             setTimeout(() => {
@@ -257,12 +301,31 @@
             if (navigator.vibrate) navigator.vibrate(40);
         });
 
+        // ===== ЛОГИКА КОНВЕРТА =====
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        let isLetterOpen = false;
+
+        envelope.addEventListener('click', () => {
+            if (!isLetterOpen) {
+                letter.style.display = 'block';
+                envelope.querySelector('.envelope').textContent = '💌';
+                envelope.querySelector('.lead').textContent = 'Нажми, чтобы закрыть';
+                isLetterOpen = true;
+                if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+            } else {
+                letter.style.display = 'none';
+                envelope.querySelector('.envelope').textContent = '✉️';
+                envelope.querySelector('.lead').textContent = 'Нажми, чтобы открыть';
+                isLetterOpen = false;
+            }
+        });
+
         // ===== ЛОГИКА СЕКРЕТА (31 ДЕКАБРЯ) =====
         function checkSecretDate() {
             const now = new Date();
-            // Месяцы в JS начинаются с 0. Декабрь — это 11.
             const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) || 
-                              (now.getMonth() === 0 && now.getDate() === 1); // Если откроет 1 января
+                              (now.getMonth() === 0 && now.getDate() === 1);
 
             if (isNewYear) {
                 document.getElementById('secret-box').classList.add('unlocked');
@@ -272,7 +335,7 @@
             }
         }
 
-        // ===== ПАРЯЩИЕ СЕРДЕЧКИ НА ФОНЕ =====
+        // Парящие сердечки
         const bgHearts = document.getElementById('bg-hearts');
         for (let i = 0; i < 15; i++) {
             let heart = document.createElement('div');
