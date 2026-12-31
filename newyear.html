@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Отдел 31 декабря 🎄</title>
+    <meta name="theme-color" content="#120404">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-bright: #ca0808;
+            --bg-dark: #120404;
+            --bg-medium: #270A0A;
+            --text-white: #FFFFFF;
+            --text-muted: #a09a9a;
+            --glass: rgba(39, 10, 10, 0.65);
+            --glass-border: rgba(202, 8, 8, 0.35);
+            --gold: #ffd700;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 0%, var(--bg-medium) 0%, var(--bg-dark) 70%, #000 100%);
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 15px 60px;
+            color: var(--text-white);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .heart-fly { position: absolute; font-size: 20px; opacity: 0.12; color: var(--red-bright); animation: fly 6s linear infinite; }
+        @keyframes fly {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.25; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        a.back-link {
+            position: relative;
+            z-index: 1;
+            align-self: flex-start;
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px 18px;
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 15px rgba(202,8,8,0.1);
+            text-align: center;
+            animation: fadeIn 0.7s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 22px; margin: 0 0 12px; color: var(--gold); font-weight: 600; text-shadow: 0 0 12px rgba(255, 215, 0, 0.35); }
+        h2 { font-size: 18px; margin: 0 0 14px; color: var(--text-white); font-weight: 600; }
+        .big-text { font-size: 14px; line-height: 1.7; font-weight: 300; color: #eee; }
+        .big-text strong { color: var(--gold); font-weight: 600; }
+
+        /* Ёлка */
+        .tree-wrap { position: relative; width: 230px; height: 280px; margin: 6px auto 10px; }
+        .tree-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 12px rgba(0,0,0,0.6)); }
+        .ornament-group { animation: pop 0.45s cubic-bezier(.2,1.4,.5,1) forwards; transform-origin: center; }
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .star-top { opacity: 0; transition: opacity 0.8s, filter 0.8s; }
+        .star-top.lit { opacity: 1; filter: drop-shadow(0 0 12px #ffd700); }
+
+        /* Вопросы */
+        .q-text { font-size: 15px; margin-bottom: 14px; line-height: 1.45; min-height: 44px; color: var(--text-white); }
+        .options { display: flex; flex-direction: column; gap: 9px; }
+        .opt-btn {
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s, border-color 0.2s;
+        }
+        .opt-btn:active { transform: scale(0.98); }
+        .opt-btn.chosen { background: rgba(202, 8, 8, 0.75); border-color: #ff5252; box-shadow: 0 0 15px rgba(202,8,8,0.6); }
+        .feedback { margin-top: 12px; min-height: 22px; font-weight: 500; font-size: 14px; color: var(--gold); }
+
+        /* Кнопки */
+        .btn {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--red-bright);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #fff;
+            box-shadow: inset 0 0 15px rgba(202,8,8,0.15), 0 0 10px rgba(202,8,8,0.25);
+            transition: all 0.25s;
+        }
+        .btn:active { background: var(--red-bright); box-shadow: 0 0 20px var(--red-bright); transform: scale(0.98); }
+        .btn.gold {
+            border-color: var(--gold);
+            box-shadow: inset 0 0 15px rgba(255,215,0,0.12), 0 0 10px rgba(255,215,0,0.25);
+        }
+        .btn.secondary { border-color: #555; color: #aaa; box-shadow: none; }
+        .btn-row { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .hidden { display: none !important; }
+
+        /* Игра 3 в ряд */
+        .game-info {
+            display: flex; justify-content: space-between;
+            font-size: 13px; margin-bottom: 12px;
+            background: rgba(0,0,0,0.35); padding: 10px 14px; border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .game-info span b { color: var(--gold); }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            background: rgba(0,0,0,0.45);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 8px;
+            border-radius: 18px;
+            margin: 0 auto 12px;
+            max-width: 360px;
+        }
+        .cell {
+            aspect-ratio: 1;
+            border-radius: 9px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+        .cell.sel { outline: 3px solid var(--gold); outline-offset: -2px; transform: scale(0.93); }
+        .g0 { background: linear-gradient(135deg, #ff5252, #b71c1c); box-shadow: 0 0 8px rgba(255,82,82,0.5); }
+        .g1 { background: linear-gradient(135deg, #ffd54f, #ff8f00); box-shadow: 0 0 8px rgba(255,213,79,0.45); }
+        .g2 { background: linear-gradient(135deg, #ff80ab, #c2185b); box-shadow: 0 0 8px rgba(255,128,171,0.45); }
+        .g3 { background: linear-gradient(135deg, #eceff1, #90a4ae); box-shadow: 0 0 8px rgba(236,239,241,0.4); }
+        .g4 { background: linear-gradient(135deg, #b388ff, #6200ea); box-shadow: 0 0 8px rgba(179,136,255,0.45); }
+        .game-msg { margin-top: 10px; font-weight: 600; min-height: 22px; font-size: 14px; }
+
+        .summary-item {
+            text-align: left;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .summary-item b { color: var(--gold); display: block; margin-bottom: 3px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="bg-hearts"></div>
+
+    <a class="back-link" href="index.html">← Назад к главному ❤️</a>
+
+    <!-- Большое сообщение -->
+    <div class="glass-card">
+        <h1>С наступающим, любимый ❤️</h1>
+        <p class="big-text">
+            Этот год стал особенным, потому что в нём был ты.<br>
+            Спасибо за каждый день, за твою улыбку, заботу и тепло.<br><br>
+            <strong>Ответь на наши вопросики — и ёлочка засияет!</strong>
+        </p>
+    </div>
+
+    <!-- Ёлка и вопросы -->
+    <div class="glass-card">
+        <h2>Наша новогодняя ёлочка 🎄</h2>
+        <div class="tree-wrap">
+            <svg class="tree-svg" viewBox="0 0 220 280">
+                <g class="star-top" id="star-top">
+                    <polygon points="110,6 115,22 131,22 118,32 123,48 110,38 97,48 102,32 89,22 105,22" fill="#ffd700"/>
+                </g>
+                <polygon points="110,44 40,112 180,112" fill="#4a0a0a" stroke="#ca0808" stroke-width="1.5"/>
+                <polygon points="110,92 25,178 195,178" fill="#5c0e0e" stroke="#ca0808" stroke-width="1.5"/>
+                <polygon points="110,150 12,245 208,245" fill="#6e1212" stroke="#ca0808" stroke-width="1.5"/>
+                <rect x="96" y="243" width="28" height="22" rx="4" fill="#3b1f1f" stroke="#ca0808" stroke-width="1"/>
+                <g id="ornaments-layer"></g>
+            </svg>
+        </div>
+
+        <div id="quiz-box">
+            <p class="q-text" id="q-text">Нажми кнопку, чтобы начать 💫</p>
+            <div class="options" id="options"></div>
+            <button class="btn gold" id="start-quiz-btn">Начать вопросы</button>
+            <div class="feedback" id="quiz-feedback"></div>
+        </div>
+
+        <div id="quiz-summary" class="hidden" style="margin-top: 16px; text-align: left;">
+            <h2 style="text-align:center; font-size:16px;">Твои ответы 💌</h2>
+            <div id="summary-list"></div>
+        </div>
+    </div>
+
+    <!-- Игра Три в ряд -->
+    <div class="glass-card" style="margin-bottom: 60px;">
+        <h2>Три в ряд — 19 уровней 🎮</h2>
+        <div class="game-info">
+            <span>Ур.: <b id="lvl-display">1</b></span>
+            <span>Цель: <b id="target-display">0</b></span>
+            <span>Очки: <b id="score-display">0</b></span>
+            <span>Ходы: <b id="moves-display">0</b></span>
+        </div>
+        <div class="board" id="board"></div>
+        <div class="game-msg" id="game-msg"></div>
+        <div class="btn-row">
+            <button class="btn secondary" id="restart-btn">Заново</button>
+            <button class="btn gold hidden" id="next-btn">Дальше →</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ВОПРОСЫ И ЁЛКА ====================
+        // Эти вопросы — про его мнение/мечты, поэтому ЛЮБОЙ ответ принимается как приятный.
+        // Если захочешь, чтобы для какого-то вопроса был строго один правильный вариант,
+        // укажи вместо null индекс правильного ответа (0, 1, 2 или 3).
+        const QUESTIONS = [
+            {
+                q: "Если бы мы жили в сериале, каким бы он был?",
+                options: [
+                    "Комедия — мы сами над собой смеёмся",
+                    "Экшен — драма, погони, все дела",
+                    "Документалка про двух странных людей, которые что-то затеяли",
+                    "Мелодрама, где мы вечно выясняем, кто должен был вынести мусор"
+                ],
+                correct: null
+            },
+            {
+                q: "Через 10 лет ты представляешь нас...",
+                options: [
+                    "Дом, собака, ипотека и копилка на яхту",
+                    "Живём у моря и работаем удалённо",
+                    "Ездим по миру с рюкзаками",
+                    "Как сейчас, только со старшим псом на диване и мурашками от ностальгии"
+                ],
+                correct: null
+            },
+            {
+                q: "Наша суперсила как пары:",
+                options: [
+                    "Угадывать настроение друг друга по одному сообщению",
+                    "Мириться быстрее, чем остывает чай",
+                    "Синхронно хотеть шаурму в три часа ночи",
+                    "Спорить, кто первый сказал «я скучал», и оба врать"
+                ],
+                correct: null
+            },
+            {
+                q: "Что для тебя в первую очередь значит «общее будущее»?",
+                options: [
+                    "Совместный быт и дом",
+                    "Общие цели — куда растём и чего добиваемся",
+                    "Семья и дети",
+                    "Уверенность, что мы рядом, что бы ни случилось"
+                ],
+                correct: null
+            },
+            {
+                q: "Если жизнь пойдёт не по плану (переезд, смена работы, сложности) — что главное?",
+                options: [
+                    "Чтобы мы оставались на одной стороне: против проблемы, а не друг против друга",
+                    "Чтобы не бояться всё обсудить заново и скорректировать планы",
+                    "Чтобы у нас всегда была финансовая «подушка»",
+                    "Чтобы поддержать друг друга, даже если выбор неудобный"
+                ],
+                correct: null
+            },
+            {
+                q: "Какую мечту ты бы хотел осуществить в первую очередь — и я рядом?",
+                options: [
+                    "Путешествие, о котором давно думаю",
+                    "Свой проект или дело",
+                    "Что-то крупное — дом, машина, свадьба",
+                    "Спокойную жизнь, где не надо никуда бежать"
+                ],
+                correct: null
+            },
+            {
+                q: "Представь, что у тебя есть свободный вечер и немного денег. Какой вариант отдыха тебе ближе?",
+                options: [
+                    "Пойти с друзьями в бар / на спортивное мероприятие",
+                    "Остаться дома с пиццей и любимым сериалом / игрой",
+                    "Устроить романтический сюрприз второй половинке",
+                    "Поехать кататься на машине / гулять без цели"
+                ],
+                correct: null
+            }
+        ];
+
+        const ORNAMENT_COORDS = [
+            { x: 95,  y: 82  },
+            { x: 130, y: 88  },
+            { x: 68,  y: 128 },
+            { x: 148, y: 132 },
+            { x: 108, y: 150 },
+            { x: 58,  y: 195 },
+            { x: 158, y: 198 }
+        ];
+
+        let qIndex = 0;
+        let quizActive = false;
+        const userAnswers = [];
+
+        const qTextEl = document.getElementById('q-text');
+        const optionsEl = document.getElementById('options');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        const ornLayer = document.getElementById('ornaments-layer');
+        const starTop = document.getElementById('star-top');
+        const quizSummary = document.getElementById('quiz-summary');
+        const summaryList = document.getElementById('summary-list');
+
+        startQuizBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            qIndex = 0;
+            quizActive = true;
+            userAnswers.length = 0;
+            ornLayer.innerHTML = '';
+            starTop.classList.remove('lit');
+            quizFeedback.textContent = '';
+            quizSummary.classList.add('hidden');
+            summaryList.innerHTML = '';
+            startQuizBtn.classList.add('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (qIndex >= QUESTIONS.length) {
+                finishQuiz();
+                return;
+            }
+            const item = QUESTIONS[qIndex];
+            qTextEl.textContent = `Вопрос ${qIndex + 1} из ${QUESTIONS.length}: ${item.q}`;
+            optionsEl.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => answerQuestion(idx, btn));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function answerQuestion(selectedIdx, btnEl) {
+            if (!quizActive) return;
+            const item = QUESTIONS[qIndex];
+
+            // Если correct === null — принимаем любой вариант.
+            // Если указан индекс — проверяем его.
+            const isAccepted = (item.correct === null) || (selectedIdx === item.correct);
+
+            if (isAccepted) {
+                btnEl.classList.add('chosen');
+                quizActive = false; // блокируем повторные клики на этом вопросе
+                quizFeedback.textContent = `Записала твой ответ ❤️ Шарик №${qIndex + 1} на ёлочке!`;
+                addOrnament(qIndex + 1);
+                userAnswers.push({
+                    question: item.q,
+                    answer: item.options[selectedIdx]
+                });
+                if (navigator.vibrate) navigator.vibrate(40);
+
+                const answeredIdx = qIndex;
+                qIndex++;
+
+                setTimeout(() => {
+                    quizFeedback.textContent = '';
+                    quizActive = true;
+                    showQuestion();
+                }, 700);
+            } else {
+                quizFeedback.textContent = "Давай выберем другой вариант 😊";
+                if (navigator.vibrate) navigator.vibrate(30);
+            }
+        }
+
+        function addOrnament(num) {
+            const pos = ORNAMENT_COORDS[num - 1] || { x: 110, y: 130 };
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            g.setAttribute('class', 'ornament-group');
+            const colors = ['#ff5252', '#ffd740', '#40c4ff', '#e040fb', '#69f0ae', '#ff6e40', '#ff4081'];
+            const color = colors[(num - 1) % colors.length];
+
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', pos.x);
+            circle.setAttribute('cy', pos.y);
+            circle.setAttribute('r', 14);
+            circle.setAttribute('fill', color);
+            circle.setAttribute('stroke', '#fff');
+            circle.setAttribute('stroke-width', '1.5');
+
+            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('x', pos.x);
+            text.setAttribute('y', pos.y + 5);
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-size', '13');
+            text.setAttribute('font-weight', 'bold');
+            text.setAttribute('fill', '#1a1a1a');
+            text.textContent = num;
+
+            g.appendChild(circle);
+            g.appendChild(text);
+            ornLayer.appendChild(g);
+        }
+
+        function finishQuiz() {
+            quizActive = false;
+            qTextEl.textContent = 'Ёлочка наряжена! Спасибо за твои ответы — мне очень ценно всё, что ты думаешь о нас ❤️';
+            optionsEl.innerHTML = '';
+            quizFeedback.textContent = 'С Новым годом, любимый! 🎄';
+            starTop.classList.add('lit');
+            startQuizBtn.textContent = 'Пройти ещё раз';
+            startQuizBtn.classList.remove('hidden');
+
+            summaryList.innerHTML = '';
+            userAnswers.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `<b>${idx + 1}. ${item.question}</b>${item.answer}`;
+                summaryList.appendChild(div);
+            });
+            quizSummary.classList.remove('hidden');
+        }
+
+        // ==================== ИГРА 3 В РЯД (19 УРОВНЕЙ) ====================
+        const ROWS = 7, COLS = 7, GEMS = 5;
+        const LEVELS = [
+            { target: 100, moves: 14 }, { target: 130, moves: 14 }, { target: 160, moves: 13 },
+            { target: 190, moves: 13 }, { target: 220, moves: 12 }, { target: 250, moves: 12 },
+            { target: 280, moves: 12 }, { target: 310, moves: 11 }, { target: 340, moves: 11 },
+            { target: 370, moves: 11 }, { target: 400, moves: 10 }, { target: 430, moves: 10 },
+            { target: 460, moves: 10 }, { target: 490, moves: 9  }, { target: 520, moves: 9  },
+            { target: 560, moves: 9  }, { target: 600, moves: 8  }, { target: 650, moves: 8  },
+            { target: 700, moves: 8  }
+        ];
+
+        let board = [];
+        let sel = null;
+        let processing = false;
+        let gameOver = false;
+        let curLevel = parseInt(localStorage.getItem('ny_match3_level') || '0', 10);
+        if (curLevel >= LEVELS.length || isNaN(curLevel)) curLevel = 0;
+        let score = 0, moves = 0, target = 0;
+
+        const boardEl = document.getElementById('board');
+        const lvlEl = document.getElementById('lvl-display');
+        const targetEl = document.getElementById('target-display');
+        const scoreEl = document.getElementById('score-display');
+        const movesEl = document.getElementById('moves-display');
+        const gameMsgEl = document.getElementById('game-msg');
+        const restartBtn = document.getElementById('restart-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        restartBtn.addEventListener('click', () => initLevel(curLevel));
+        nextBtn.addEventListener('click', () => {
+            curLevel++;
+            if (curLevel >= LEVELS.length) curLevel = 0;
+            initLevel(curLevel);
+        });
+
+        function initLevel(lvl) {
+            curLevel = lvl;
+            const cfg = LEVELS[curLevel];
+            target = cfg.target;
+            moves = cfg.moves;
+            score = 0;
+            sel = null;
+            processing = false;
+            gameOver = false;
+            nextBtn.classList.add('hidden');
+            gameMsgEl.textContent = '';
+            gameMsgEl.style.color = '#fff';
+
+            lvlEl.textContent = curLevel + 1;
+            targetEl.textContent = target;
+            scoreEl.textContent = 0;
+            movesEl.textContent = moves;
+
+            createBoard();
+            ensurePlayable();
+            renderBoard();
+            updateHud();
+        }
+
+        function createBoard() {
+            board = [];
+            for (let r = 0; r < ROWS; r++) {
+                const row = [];
+                for (let c = 0; c < COLS; c++) {
+                    row.push(Math.floor(Math.random() * GEMS));
+                }
+                board.push(row);
+            }
+            while (findMatches().size > 0) {
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        board[r][c] = Math.floor(Math.random() * GEMS);
+                    }
+                }
+            }
+        }
+
+        function ensurePlayable() {
+            let attempts = 0;
+            while (!hasValidMove() && attempts < 50) {
+                const r1 = Math.floor(Math.random() * ROWS);
+                const c1 = Math.floor(Math.random() * COLS);
+                const r2 = Math.floor(Math.random() * ROWS);
+                const c2 = Math.floor(Math.random() * COLS);
+                [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
+                attempts++;
+            }
+            if (!hasValidMove()) {
+                // Перемешиваем полностью
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        board[r][c] = Math.floor(Math.random() * GEMS);
+                    }
+                }
+                while (findMatches().size > 0) {
+                    for (let r = 0; r < ROWS; r++) {
+                        for (let c = 0; c < COLS; c++) {
+                            board[r][c] = Math.floor(Math.random() * GEMS);
+                        }
+                    }
+                }
+            }
+        }
+
+        function hasValidMove() {
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    // swap right
+                    if (c + 1 < COLS) {
+                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
+                        const ok = findMatches().size > 0;
+                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
+                        if (ok) return true;
+                    }
+                    // swap down
+                    if (r + 1 < ROWS) {
+                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
+                        const ok = findMatches().size > 0;
+                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
+                        if (ok) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function renderBoard() {
+            boardEl.innerHTML = '';
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const d = document.createElement('div');
+                    d.className = `cell g${board[r][c]}`;
+                    if (sel && sel.r === r && sel.c === c) d.classList.add('sel');
+                    d.addEventListener('click', () => onCellClick(r, c));
+                    boardEl.appendChild(d);
+                }
+            }
+        }
+
+        function onCellClick(r, c) {
+            if (processing || gameOver) return;
+            if (!sel) {
+                sel = { r, c };
+                renderBoard();
+                return;
+            }
+            if (sel.r === r && sel.c === c) {
+                sel = null;
+                renderBoard();
+                return;
+            }
+            const dist = Math.abs(sel.r - r) + Math.abs(sel.c - c);
+            if (dist === 1) {
+                trySwap(sel, { r, c });
+            } else {
+                sel = { r, c };
+                renderBoard();
+            }
+        }
+
+        function trySwap(a, b) {
+            processing = true;
+            sel = null;
+            [board[a.r][a.c], board[b.r][b.c]] = [board[b.r][b.c], board[a.r][a.c]];
+            renderBoard();
+
+            setTimeout(() => {
+                const matches = findMatches();
+                if (matches.size > 0) {
+                    moves--;
+                    updateHud();
+                    resolveMatches(matches);
+                } else {
+                    [board[a.r][a.c], board[b.r][b.c]] = [board[b.r][b.c], board[a.r][a.c]];
+                    renderBoard();
+                    processing = false;
+                    gameMsgEl.textContent = 'Нет совпадений, попробуй другой ход 🙂';
+                    setTimeout(() => { if (!gameOver) gameMsgEl.textContent = ''; }, 1000);
+                }
+            }, 170);
+        }
+
+        function findMatches() {
+            const set = new Set();
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS - 2; c++) {
+                    const v = board[r][c];
+                    if (v !== null && v === board[r][c + 1] && v === board[r][c + 2]) {
+                        set.add(`${r},${c}`); set.add(`${r},${c + 1}`); set.add(`${r},${c + 2}`);
+                    }
+                }
+            }
+            for (let c = 0; c < COLS; c++) {
+                for (let r = 0; r < ROWS - 2; r++) {
+                    const v = board[r][c];
+                    if (v !== null && v === board[r + 1][c] && v === board[r + 2][c]) {
+                        set.add(`${r},${c}`); set.add(`${r + 1},${c}`); set.add(`${r + 2},${c}`);
+                    }
+                }
+            }
+            return set;
+        }
+
+        function resolveMatches(matches) {
+            score += matches.size * 10;
+            updateHud();
+
+            matches.forEach(k => {
+                const [r, c] = k.split(',').map(Number);
+                board[r][c] = null;
+            });
+            renderBoard();
+
+            setTimeout(() => {
+                applyGravity();
+                renderBoard();
+                setTimeout(() => {
+                    const nextMatches = findMatches();
+                    if (nextMatches.size > 0) {
+                        resolveMatches(nextMatches);
+                    } else {
+                        processing = false;
+                        checkEnd();
+                    }
+                }, 170);
+            }, 150);
+        }
+
+        function applyGravity() {
+            for (let c = 0; c < COLS; c++) {
+                const col = [];
+                for (let r = ROWS - 1; r >= 0; r--) {
+                    if (board[r][c] !== null) col.push(board[r][c]);
+                }
+                while (col.length < ROWS) col.push(Math.floor(Math.random() * GEMS));
+                for (let r = ROWS - 1; r >= 0; r--) {
+                    board[r][c] = col[ROWS - 1 - r];
+                }
+            }
+        }
+
+        function updateHud() {
+            scoreEl.textContent = score;
+            movesEl.textContent = Math.max(moves, 0);
+        }
+
+        function checkEnd() {
+            if (score >= target) {
+                gameOver = true;
+                gameMsgEl.style.color = '#ffd700';
+                gameMsgEl.textContent = `Уровень ${curLevel + 1} пройден! 🎉`;
+                if (curLevel + 1 < LEVELS.length) {
+                    localStorage.setItem('ny_match3_level', String(curLevel + 1));
+                    nextBtn.classList.remove('hidden');
+                } else {
+                    localStorage.setItem('ny_match3_level', '0');
+                    gameMsgEl.textContent = 'Ты прошёл все 19 уровней! Ты невероятный! ❤️';
+                    curLevel = 0;
+                    nextBtn.classList.remove('hidden');
+                }
+            } else if (moves <= 0) {
+                gameOver = true;
+                gameMsgEl.style.color = '#ff8a80';
+                gameMsgEl.textContent = 'Ходы кончились! Нажми «Заново» и попробуй ещё 💪';
+            } else if (!hasValidMove()) {
+                gameMsgEl.textContent = 'Нет доступных ходов — перемешиваю поле 🔄';
+                setTimeout(() => {
+                    createBoard();
+                    ensurePlayable();
+                    renderBoard();
+                    gameMsgEl.textContent = '';
+                }, 700);
+            }
+        }
+
+        initLevel(curLevel);
+
+        // ==================== ФОН ====================
+        const bgHearts = document.getElementById('bg-hearts');
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart-fly';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            bgHearts.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
