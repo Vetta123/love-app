@@ -31,27 +31,40 @@
             flex-direction: column;
             align-items: center;
         }
-        .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-        .heart-fly { position: absolute; font-size: 20px; opacity: 0.12; color: var(--red-bright); animation: fly 6s linear infinite; }
+
+        /* Фон: сердечки + снег */
+        .floating-hearts, .snow-layer {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .heart-fly {
+            position: absolute; font-size: 20px; opacity: 0.12; color: var(--red-bright);
+            animation: fly 6s linear infinite;
+        }
         @keyframes fly {
             0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
             20% { opacity: 0.25; }
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
-        a.back-link {
-            position: relative;
-            z-index: 1;
-            align-self: flex-start;
-            max-width: 420px;
-            width: 100%;
-            margin: 0 auto 10px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 13px;
+        .snowflake {
+            position: absolute; top: -10px; color: #ffffff; opacity: 0.35;
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 6px rgba(200,230,255,0.6);
         }
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+            100% { transform: translateY(110vh) translateX(var(--drift, 20px)) rotate(360deg); }
+        }
+
+        a.back-link {
+            position: relative; z-index: 1;
+            align-self: flex-start; max-width: 420px; width: 100%;
+            margin: 0 auto 10px;
+            color: var(--text-muted); text-decoration: none; font-size: 13px;
+        }
+
         .glass-card {
-            position: relative;
-            z-index: 1;
+            position: relative; z-index: 1;
             background: var(--glass);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
@@ -66,23 +79,68 @@
             animation: fadeIn 0.7s ease;
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
         h1 { font-size: 22px; margin: 0 0 12px; color: var(--gold); font-weight: 600; text-shadow: 0 0 12px rgba(255, 215, 0, 0.35); }
         h2 { font-size: 18px; margin: 0 0 14px; color: var(--text-white); font-weight: 600; }
         .big-text { font-size: 14px; line-height: 1.7; font-weight: 300; color: #eee; }
         .big-text strong { color: var(--gold); font-weight: 600; }
+        .hidden { display: none !important; }
 
-        /* Ёлка */
-        .tree-wrap { position: relative; width: 230px; height: 280px; margin: 6px auto 10px; }
-        .tree-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 12px rgba(0,0,0,0.6)); }
-        .ornament-group { animation: pop 0.45s cubic-bezier(.2,1.4,.5,1) forwards; transform-origin: center; }
+        /* ===== БОЛЬШОЕ ПИСЬМО ===== */
+        .letter-card {
+            text-align: left;
+            padding: 26px 20px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 0 20px rgba(202,8,8,0.18);
+        }
+        .letter-card h1 {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+        .letter-card p {
+            margin: 0 0 13px;
+            font-size: 14px;
+            line-height: 1.68;
+            font-weight: 300;
+            color: #f2f2f2;
+        }
+        .letter-card p:last-child {
+            margin-bottom: 0;
+            text-align: right;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* ===== ЁЛКА ===== */
+        .tree-wrap { position: relative; width: 240px; height: 320px; margin: 4px auto 8px; }
+        .tree-svg { width: 100%; height: 100%; overflow: visible; }
+        .ornament-group { animation: pop 0.5s cubic-bezier(.2,1.5,.5,1) forwards; transform-origin: center; }
         @keyframes pop {
             0% { opacity: 0; transform: scale(0); }
             100% { opacity: 1; transform: scale(1); }
         }
-        .star-top { opacity: 0; transition: opacity 0.8s, filter 0.8s; }
-        .star-top.lit { opacity: 1; filter: drop-shadow(0 0 12px #ffd700); }
+        .ornament-group .orn-ball { filter: drop-shadow(0 0 7px var(--glow)); }
+        .star-top {
+            opacity: 0.22;
+            transform-box: fill-box;
+            transform-origin: center;
+            transform: scale(0.85);
+            transition: opacity 0.9s, transform 0.9s, filter 0.9s;
+        }
+        .star-top.lit {
+            opacity: 1;
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 22px #ffb300);
+        }
+        .xmas-light { animation: twinkle 1.6s ease-in-out infinite alternate; }
+        @keyframes twinkle {
+            0% { opacity: 0.25; }
+            100% { opacity: 1; }
+        }
 
-        /* Вопросы */
+        /* ===== ВОПРОСЫ ===== */
         .q-text { font-size: 15px; margin-bottom: 14px; line-height: 1.45; min-height: 44px; color: var(--text-white); }
         .options { display: flex; flex-direction: column; gap: 9px; }
         .opt-btn {
@@ -101,7 +159,6 @@
         .opt-btn.chosen { background: rgba(202, 8, 8, 0.75); border-color: #ff5252; box-shadow: 0 0 15px rgba(202,8,8,0.6); }
         .feedback { margin-top: 12px; min-height: 22px; font-weight: 500; font-size: 14px; color: var(--gold); }
 
-        /* Кнопки */
         .btn {
             padding: 14px 20px;
             border-radius: 12px;
@@ -121,17 +178,74 @@
             box-shadow: inset 0 0 15px rgba(255,215,0,0.12), 0 0 10px rgba(255,215,0,0.25);
         }
         .btn.secondary { border-color: #555; color: #aaa; box-shadow: none; }
-        .btn-row { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-        .hidden { display: none !important; }
+        .btn-row { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 
-        /* Игра 3 в ряд */
-        .game-info {
-            display: flex; justify-content: space-between;
-            font-size: 13px; margin-bottom: 12px;
-            background: rgba(0,0,0,0.35); padding: 10px 14px; border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.06);
+        /* ===== ИГРА ===== */
+        .game-card { position: relative; padding-bottom: 26px; }
+
+        .game-top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; margin-bottom: 10px;
         }
-        .game-info span b { color: var(--gold); }
+        .level-badge {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #ddd;
+        }
+        .level-badge b { color: var(--gold); }
+        .moves-badge {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 6px 14px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: var(--text-muted);
+        }
+        .moves-badge b { font-size: 20px; color: var(--gold); line-height: 1; }
+        .moves-badge.low b { color: #ff5252; animation: beat 1s infinite; }
+        @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        .goals-row {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 8px; margin-bottom: 10px;
+        }
+        .goal-chip {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(0,0,0,0.38);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.25s;
+        }
+        .goal-chip .goal-icon { font-size: 17px; line-height: 1; }
+        .goal-chip .check { color: #69f0ae; font-weight: 700; }
+        .goal-chip.done {
+            border-color: #69f0ae;
+            color: #b9f6ca;
+            background: rgba(18, 58, 34, 0.55);
+            box-shadow: 0 0 12px rgba(105, 240, 174, 0.35);
+        }
+        .goal-chip.bump { animation: bump 0.3s; }
+        @keyframes bump { 0%{transform:scale(1)} 50%{transform:scale(1.14)} 100%{transform:scale(1)} }
+
+        .level-hint {
+            font-size: 12.5px;
+            font-style: italic;
+            color: #ffd98a;
+            background: rgba(0,0,0,0.28);
+            border: 1px dashed rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
         .board {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -144,20 +258,59 @@
             max-width: 360px;
         }
         .cell {
+            position: relative;
             aspect-ratio: 1;
-            border-radius: 9px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
             cursor: pointer;
             user-select: none;
-            transition: transform 0.12s, box-shadow 0.12s;
+            border: 1px solid rgba(255,255,255,0.10);
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.35);
+            transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s;
         }
-        .cell.sel { outline: 3px solid var(--gold); outline-offset: -2px; transform: scale(0.93); }
-        .g0 { background: linear-gradient(135deg, #ff5252, #b71c1c); box-shadow: 0 0 8px rgba(255,82,82,0.5); }
-        .g1 { background: linear-gradient(135deg, #ffd54f, #ff8f00); box-shadow: 0 0 8px rgba(255,213,79,0.45); }
-        .g2 { background: linear-gradient(135deg, #ff80ab, #c2185b); box-shadow: 0 0 8px rgba(255,128,171,0.45); }
-        .g3 { background: linear-gradient(135deg, #eceff1, #90a4ae); box-shadow: 0 0 8px rgba(236,239,241,0.4); }
-        .g4 { background: linear-gradient(135deg, #b388ff, #6200ea); box-shadow: 0 0 8px rgba(179,136,255,0.45); }
-        .game-msg { margin-top: 10px; font-weight: 600; min-height: 22px; font-size: 14px; }
+        .cell .gem { pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65)); }
+        .cell.sel { outline: 3px solid var(--gold); outline-offset: -2px; transform: scale(0.92); z-index: 2; }
+        .cell.hint { animation: hintPulse 0.65s infinite alternate; z-index: 3; }
+        @keyframes hintPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.15), inset 0 0 8px rgba(0,0,0,0.35); }
+            100% { box-shadow: 0 0 14px 4px rgba(255,215,0,0.85), inset 0 0 8px rgba(0,0,0,0.35); }
+        }
+        .cell.clearing { animation: clearAnim 0.23s forwards; pointer-events: none; }
+        @keyframes clearAnim {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.1) rotate(25deg); opacity: 0; }
+        }
+        .cell.spawn { animation: spawnAnim 0.22s ease-out; }
+        @keyframes spawnAnim {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
 
+        .g0 { background: linear-gradient(135deg,#ff6b6b,#8e0000); box-shadow: 0 0 8px rgba(255,82,82,0.35), inset 0 0 8px rgba(0,0,0,0.35); }
+        .g1 { background: linear-gradient(135deg,#ffe082,#ff8f00); box-shadow: 0 0 8px rgba(255,213,79,0.35), inset 0 0 8px rgba(0,0,0,0.35); }
+        .g2 { background: linear-gradient(135deg,#81d4fa,#0277bd); box-shadow: 0 0 8px rgba(129,212,250,0.35), inset 0 0 8px rgba(0,0,0,0.35); }
+        .g3 { background: linear-gradient(135deg,#fff176,#f9a825); box-shadow: 0 0 8px rgba(255,241,118,0.35), inset 0 0 8px rgba(0,0,0,0.35); }
+        .g4 { background: linear-gradient(135deg,#ce93d8,#6a1b9a); box-shadow: 0 0 8px rgba(206,147,216,0.35), inset 0 0 8px rgba(0,0,0,0.35); }
+
+        .game-msg { margin-top: 8px; font-weight: 600; min-height: 20px; font-size: 13px; color: var(--gold); }
+
+        /* Оверлей победы/поражения */
+        .game-overlay {
+            position: absolute; inset: 0; z-index: 20;
+            background: rgba(10, 2, 2, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 24px 18px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .overlay-emoji { font-size: 46px; margin-bottom: 8px; animation: beat 1.3s infinite; }
+        .game-overlay h2 { color: var(--gold); margin-bottom: 8px; }
+
+        /* Сводка ответов */
         .summary-item {
             text-align: left;
             background: rgba(0,0,0,0.35);
@@ -174,37 +327,44 @@
 <body>
 
     <div class="floating-hearts" id="bg-hearts"></div>
+    <div class="snow-layer" id="snow-layer"></div>
 
     <a class="back-link" href="index.html">← Назад к главному ❤️</a>
 
-    <!-- Большое сообщение -->
-    <div class="glass-card">
-        <h1>С наступающим, любимый ❤️</h1>
-        <p class="big-text">
-            Этот год стал особенным, потому что в нём был ты.<br>
-            Спасибо за каждый день, за твою улыбку, заботу и тепло.<br><br>
-            <strong>Ответь на наши вопросики — и ёлочка засияет!</strong>
-        </p>
+    <!-- БОЛЬШОЕ ПИСЬМО -->
+    <div class="glass-card letter-card">
+        <h1>Мой любимый, с наступающим Новым годом! ❤️</h1>
+
+        <p>Знаешь, если бы у меня было одно самое главное желание на этот праздник — я бы загадала только одно: чтобы рядом был ты.</p>
+
+        <p>Я бесконечно благодарна тебе за тот летний день, когда ты мне написал и так неожиданно появился в моей жизни. Я хочу сказать тебе огромное спасибо за это появление. Ты — мой самый тёплый лучик света. Ты лучше, красивее, добрее, милее и дороже всех. Я очень дорожу тобой и не могу описать словами, что чувствую к тебе. Ты — самое лучшее, что произошло со мной.</p>
+
+        <p>Ты очень сильно изменил меня в этом году, показал много нового и интересного. И всего за полгода я стала по-настоящему счастлива, что мы познакомились и что ты есть у меня.</p>
+
+        <p>Через пару часов все будут загадывать желания, а я хочу просто сказать спасибо этому году. За то, что он подарил мне тебя. И если бы мне предложили загадать только одно желание на следующий год, я бы попросила, чтобы мы с тобой стали ещё счастливее. 💗</p>
+
+        <p>Ты делаешь мою жизнь волшебной! Верю, что 2027-й позволит нам создавать это волшебство не на расстоянии, а рядом. И я уже загадала желание. Но для его исполнения мне понадобится твоё непосредственное участие… 😉</p>
+
+        <p>Я хочу, чтобы в следующем году у тебя получилось даже то, во что ты сам пока не до конца веришь. А я буду рядом, буду радоваться твоим победам и напоминать тебе, какой ты невероятный мужчина.</p>
+
+        <p>Если бы в эту новогоднюю ночь мне дали возможность заново выбрать человека, с которым я хочу прожить все самые счастливые моменты своей жизни, я бы даже не задумалась. Я бы снова выбрала тебя!</p>
+
+        <p>Ты мой самый родной человек. Спасибо за твоё тепло и терпение. Я очень сильно скучаю. Крепко обнимаю тебя через это расстояние.</p>
+
+        <p>Пусть Новый год подарит тебе много приятных неожиданностей. И кто знает, возможно, одна из них будет связана со мной ❤️</p>
+
+        <p>Твоя любимая ♡</p>
     </div>
 
     <!-- Ёлка и вопросы -->
     <div class="glass-card">
         <h2>Наша новогодняя ёлочка 🎄</h2>
         <div class="tree-wrap">
-            <svg class="tree-svg" viewBox="0 0 220 280">
-                <g class="star-top" id="star-top">
-                    <polygon points="110,6 115,22 131,22 118,32 123,48 110,38 97,48 102,32 89,22 105,22" fill="#ffd700"/>
-                </g>
-                <polygon points="110,44 40,112 180,112" fill="#4a0a0a" stroke="#ca0808" stroke-width="1.5"/>
-                <polygon points="110,92 25,178 195,178" fill="#5c0e0e" stroke="#ca0808" stroke-width="1.5"/>
-                <polygon points="110,150 12,245 208,245" fill="#6e1212" stroke="#ca0808" stroke-width="1.5"/>
-                <rect x="96" y="243" width="28" height="22" rx="4" fill="#3b1f1f" stroke="#ca0808" stroke-width="1"/>
-                <g id="ornaments-layer"></g>
-            </svg>
+            <svg class="tree-svg" id="tree-svg" viewBox="0 0 240 320"></svg>
         </div>
 
         <div id="quiz-box">
-            <p class="q-text" id="q-text">Нажми кнопку, чтобы начать 💫</p>
+            <p class="q-text" id="q-text">Ответь на наши вопросики — и ёлочка засияет 💫</p>
             <div class="options" id="options"></div>
             <button class="btn gold" id="start-quiz-btn">Начать вопросы</button>
             <div class="feedback" id="quiz-feedback"></div>
@@ -217,27 +377,200 @@
     </div>
 
     <!-- Игра Три в ряд -->
-    <div class="glass-card" style="margin-bottom: 60px;">
-        <h2>Три в ряд — 19 уровней 🎮</h2>
-        <div class="game-info">
-            <span>Ур.: <b id="lvl-display">1</b></span>
-            <span>Цель: <b id="target-display">0</b></span>
-            <span>Очки: <b id="score-display">0</b></span>
-            <span>Ходы: <b id="moves-display">0</b></span>
+    <div class="glass-card game-card" style="margin-bottom: 60px;">
+        <h2>Новогодние три в ряд 🎮</h2>
+
+        <div class="game-top">
+            <div class="level-badge">Уровень <b id="lvl-display">1</b> / 19</div>
+            <div class="moves-badge" id="moves-badge">Ходы: <b id="moves-display">0</b></div>
         </div>
+
+        <div class="goals-row" id="goals-row"></div>
+        <div class="level-hint">💡 <span id="level-hint-text"></span></div>
+
         <div class="board" id="board"></div>
         <div class="game-msg" id="game-msg"></div>
+
         <div class="btn-row">
-            <button class="btn secondary" id="restart-btn">Заново</button>
-            <button class="btn gold hidden" id="next-btn">Дальше →</button>
+            <button class="btn gold" id="hint-btn">Подсказка 💡</button>
+            <button class="btn secondary" id="restart-btn">Заново 🔄</button>
+        </div>
+
+        <!-- Оверлей -->
+        <div class="game-overlay hidden" id="game-overlay">
+            <div class="overlay-emoji" id="overlay-emoji">🎉</div>
+            <h2 id="overlay-title">Уровень пройден!</h2>
+            <p class="big-text" id="overlay-text" style="margin: 0 0 16px;"></p>
+            <div class="btn-row">
+                <button class="btn gold" id="overlay-primary">Дальше →</button>
+                <button class="btn secondary" id="overlay-secondary">Заново</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // ==================== ВОПРОСЫ И ЁЛКА ====================
-        // Эти вопросы — про его мнение/мечты, поэтому ЛЮБОЙ ответ принимается как приятный.
-        // Если захочешь, чтобы для какого-то вопроса был строго один правильный вариант,
-        // укажи вместо null индекс правильного ответа (0, 1, 2 или 3).
+        // ============================================================
+        //  ФОН: сердечки и снег
+        // ============================================================
+        (function initBackground() {
+            const bgHearts = document.getElementById('bg-hearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-fly';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                bgHearts.appendChild(heart);
+            }
+
+            const snowLayer = document.getElementById('snow-layer');
+            const flakeChars = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 28; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = flakeChars[Math.floor(Math.random() * flakeChars.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                flake.style.animationDelay = -(Math.random() * 16) + 's';
+                flake.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+                snowLayer.appendChild(flake);
+            }
+        })();
+
+        // ============================================================
+        //  РЕАЛИСТИЧНАЯ ЁЛКА (SVG, генерируется кодом)
+        // ============================================================
+        function starPoints(cx, cy, outer, inner) {
+            const pts = [];
+            for (let i = 0; i < 10; i++) {
+                const ang = -Math.PI / 2 + i * Math.PI / 5;
+                const r = i % 2 === 0 ? outer : inner;
+                pts.push(`${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`);
+            }
+            return pts.join(' ');
+        }
+
+        function tierPath(cx, ay, by, hw, n) {
+            const h = by - ay;
+            const leftSlope = [
+                [cx - hw * 0.32, ay + h * 0.26],
+                [cx - hw * 0.46, ay + h * 0.34],
+                [cx - hw * 0.58, ay + h * 0.52],
+                [cx - hw * 0.74, ay + h * 0.62],
+                [cx - hw * 0.86, ay + h * 0.80],
+                [cx - hw, by]
+            ];
+            const bottom = [];
+            for (let k = 1; k < n; k++) {
+                const x = cx - hw + (2 * hw) * k / n;
+                const y = by + (k % 2 === 0 ? 5 : -7);
+                bottom.push([x, y]);
+            }
+            const rightSlopeFromApex = leftSlope.map(([x, y]) => [2 * cx - x, y]);
+            const rightSlopeUp = [...rightSlopeFromApex].reverse();
+
+            let d = `M${cx},${ay} `;
+            leftSlope.forEach(([x, y]) => { d += `L${x.toFixed(1)},${y.toFixed(1)} `; });
+            bottom.forEach(([x, y]) => { d += `L${x.toFixed(1)},${y.toFixed(1)} `; });
+            rightSlopeUp.forEach(([x, y]) => { d += `L${x.toFixed(1)},${y.toFixed(1)} `; });
+            d += 'Z';
+            return { d, leftSlope, bottom, rightSlopeFromApex };
+        }
+
+        function buildTree() {
+            const svg = document.getElementById('tree-svg');
+            const cx = 120;
+            const defs = `
+                <defs>
+                    <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0a3318"/>
+                        <stop offset="55%" stop-color="#145a2c"/>
+                        <stop offset="100%" stop-color="#1e7a3b"/>
+                    </linearGradient>
+                    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#2e1a14"/>
+                        <stop offset="50%" stop-color="#5d4037"/>
+                        <stop offset="100%" stop-color="#2e1a14"/>
+                    </linearGradient>
+                    <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fff9c4"/>
+                        <stop offset="50%" stop-color="#ffd700"/>
+                        <stop offset="100%" stop-color="#ff8f00"/>
+                    </linearGradient>
+                    <radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffbe50" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#ffbe50" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+            `;
+
+            let inner = defs;
+            inner += `<ellipse cx="120" cy="175" rx="108" ry="130" fill="url(#treeGlow)"/>`;
+            inner += `<ellipse cx="120" cy="302" rx="64" ry="9" fill="#dff3ff" opacity="0.10"/>`;
+            inner += `<path d="M108,256 L132,256 L137,297 Q120,304 103,297 Z" fill="url(#trunkGrad)"/>`;
+            inner += `<path d="M113,266 L112,293 M120,264 L120,298 M127,266 L128,293" stroke="#1f120e" stroke-width="1.6" opacity="0.65" fill="none" stroke-linecap="round"/>`;
+
+            const tiers = [
+                { ay: 198, by: 282, hw: 112, n: 13 },
+                { ay: 154, by: 244, hw: 98,  n: 12 },
+                { ay: 112, by: 202, hw: 84,  n: 11 },
+                { ay: 74,  by: 162, hw: 68,  n: 10 },
+                { ay: 40,  by: 120, hw: 50,  n: 8  }
+            ];
+            const lightColors = ['#ffd54f', '#ff5252', '#40c4ff', '#ff80ab', '#69f0ae'];
+            const lightCoords = [];
+
+            tiers.forEach((t, ti) => {
+                const { d, leftSlope, bottom, rightSlopeFromApex } = tierPath(cx, t.ay, t.by, t.hw, t.n);
+                inner += `<path d="${d}" fill="url(#treeGrad)" stroke="#061f10" stroke-width="1.2" stroke-linejoin="round"/>`;
+
+                const leftUpper = leftSlope.slice(0, 5).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+                inner += `<polyline points="${cx},${t.ay} ${leftUpper}" fill="none" stroke="rgba(160,255,190,0.12)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+                inner += `<polyline points="${cx},${t.ay} ${leftUpper}" fill="none" stroke="rgba(255,255,255,0.40)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+                const rightUpper = rightSlopeFromApex.slice(0, 5).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+                inner += `<polyline points="${cx},${t.ay} ${rightUpper}" fill="none" stroke="rgba(255,255,255,0.30)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+                bottom.forEach(([x, y]) => {
+                    if (y > t.by) {
+                        inner += `<circle cx="${x.toFixed(1)}" cy="${(y - 1).toFixed(1)}" r="1.8" fill="#ffffff" opacity="0.5"/>`;
+                    }
+                });
+
+                const idxs = [Math.floor(t.n * 0.18), Math.floor(t.n * 0.5), Math.floor(t.n * 0.82)];
+                idxs.forEach((k, li) => {
+                    const x = cx - t.hw + 2 * t.hw * k / t.n;
+                    const y = t.by - 6;
+                    lightCoords.push({
+                        x, y,
+                        color: lightColors[(ti * 3 + li) % lightColors.length],
+                        delay: ((ti * 3 + li) * 0.23).toFixed(2)
+                    });
+                });
+            });
+
+            inner += `<g id="lights-layer">`;
+            lightCoords.forEach(l => {
+                inner += `<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="5" fill="${l.color}" opacity="0.22"/>`;
+                inner += `<circle class="xmas-light" cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.3" fill="${l.color}" style="animation-delay:${l.delay}s"/>`;
+            });
+            inner += `</g>`;
+
+            inner += `<g id="ornaments-layer"></g>`;
+            inner += `<g class="star-top" id="star-top">
+                        <polygon points="${starPoints(120, 29, 17, 7)}" fill="url(#starGrad)" stroke="#fff8c4" stroke-width="1"/>
+                      </g>`;
+
+            svg.innerHTML = inner;
+        }
+
+        buildTree();
+
+        // ============================================================
+        //  ВОПРОСЫ И ЁЛКА
+        // ============================================================
         const QUESTIONS = [
             {
                 q: "Если бы мы жили в сериале, каким бы он был?",
@@ -312,14 +645,15 @@
         ];
 
         const ORNAMENT_COORDS = [
-            { x: 95,  y: 82  },
-            { x: 130, y: 88  },
-            { x: 68,  y: 128 },
-            { x: 148, y: 132 },
-            { x: 108, y: 150 },
-            { x: 58,  y: 195 },
-            { x: 158, y: 198 }
+            { x: 102, y: 104 },
+            { x: 138, y: 108 },
+            { x: 86,  y: 146 },
+            { x: 154, y: 150 },
+            { x: 112, y: 186 },
+            { x: 72,  y: 228 },
+            { x: 168, y: 232 }
         ];
+        const ORNAMENT_COLORS = ['#ff5252', '#ffd740', '#40c4ff', '#69f0ae', '#ff4081', '#ff6e40', '#b388ff'];
 
         let qIndex = 0;
         let quizActive = false;
@@ -369,14 +703,11 @@
         function answerQuestion(selectedIdx, btnEl) {
             if (!quizActive) return;
             const item = QUESTIONS[qIndex];
-
-            // Если correct === null — принимаем любой вариант.
-            // Если указан индекс — проверяем его.
             const isAccepted = (item.correct === null) || (selectedIdx === item.correct);
 
             if (isAccepted) {
                 btnEl.classList.add('chosen');
-                quizActive = false; // блокируем повторные клики на этом вопросе
+                quizActive = false;
                 quizFeedback.textContent = `Записала твой ответ ❤️ Шарик №${qIndex + 1} на ёлочке!`;
                 addOrnament(qIndex + 1);
                 userAnswers.push({
@@ -385,14 +716,13 @@
                 });
                 if (navigator.vibrate) navigator.vibrate(40);
 
-                const answeredIdx = qIndex;
                 qIndex++;
 
                 setTimeout(() => {
                     quizFeedback.textContent = '';
                     quizActive = true;
                     showQuestion();
-                }, 700);
+                }, 750);
             } else {
                 quizFeedback.textContent = "Давай выберем другой вариант 😊";
                 if (navigator.vibrate) navigator.vibrate(30);
@@ -400,31 +730,58 @@
         }
 
         function addOrnament(num) {
-            const pos = ORNAMENT_COORDS[num - 1] || { x: 110, y: 130 };
-            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            g.setAttribute('class', 'ornament-group');
-            const colors = ['#ff5252', '#ffd740', '#40c4ff', '#e040fb', '#69f0ae', '#ff6e40', '#ff4081'];
-            const color = colors[(num - 1) % colors.length];
+            const pos = ORNAMENT_COORDS[num - 1] || { x: 120, y: 150 };
+            const color = ORNAMENT_COLORS[(num - 1) % ORNAMENT_COLORS.length];
+            const ns = 'http://www.w3.org/2000/svg';
 
-            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            const g = document.createElementNS(ns, 'g');
+            g.setAttribute('class', 'ornament-group');
+            g.style.setProperty('--glow', color);
+
+            const loop = document.createElementNS(ns, 'circle');
+            loop.setAttribute('cx', pos.x);
+            loop.setAttribute('cy', pos.y - 20.5);
+            loop.setAttribute('r', 2.2);
+            loop.setAttribute('fill', 'none');
+            loop.setAttribute('stroke', '#ffd700');
+            loop.setAttribute('stroke-width', '1.2');
+
+            const cap = document.createElementNS(ns, 'rect');
+            cap.setAttribute('x', pos.x - 3.5);
+            cap.setAttribute('y', pos.y - 19);
+            cap.setAttribute('width', 7);
+            cap.setAttribute('height', 5);
+            cap.setAttribute('rx', 1.2);
+            cap.setAttribute('fill', '#ffd700');
+
+            const circle = document.createElementNS(ns, 'circle');
+            circle.setAttribute('class', 'orn-ball');
             circle.setAttribute('cx', pos.x);
             circle.setAttribute('cy', pos.y);
-            circle.setAttribute('r', 14);
+            circle.setAttribute('r', 15);
             circle.setAttribute('fill', color);
-            circle.setAttribute('stroke', '#fff');
+            circle.setAttribute('stroke', 'rgba(255,255,255,0.75)');
             circle.setAttribute('stroke-width', '1.5');
 
-            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            const hi = document.createElementNS(ns, 'ellipse');
+            hi.setAttribute('cx', pos.x - 5);
+            hi.setAttribute('cy', pos.y - 6);
+            hi.setAttribute('rx', 5.5);
+            hi.setAttribute('ry', 3.2);
+            hi.setAttribute('fill', 'rgba(255,255,255,0.55)');
+            hi.setAttribute('transform', `rotate(-25 ${pos.x - 5} ${pos.y - 6})`);
+
+            const text = document.createElementNS(ns, 'text');
             text.setAttribute('x', pos.x);
             text.setAttribute('y', pos.y + 5);
             text.setAttribute('text-anchor', 'middle');
-            text.setAttribute('font-size', '13');
-            text.setAttribute('font-weight', 'bold');
+            text.setAttribute('font-size', '14');
+            text.setAttribute('font-weight', '700');
             text.setAttribute('fill', '#1a1a1a');
+            text.setAttribute('font-family', 'Poppins, sans-serif');
             text.textContent = num;
 
-            g.appendChild(circle);
-            g.appendChild(text);
+            g.append(loop, cap, circle, hi, text);
             ornLayer.appendChild(g);
         }
 
@@ -447,16 +804,41 @@
             quizSummary.classList.remove('hidden');
         }
 
-        // ==================== ИГРА 3 В РЯД (19 УРОВНЕЙ) ====================
+        // ============================================================
+        //  ИГРА «НОВОГОДНИЕ ТРИ В РЯД» — 19 УРОВНЕЙ
+        // ============================================================
         const ROWS = 7, COLS = 7, GEMS = 5;
+        const GEM_EMOJI = ['🎁', '🔔', '❄️', '⭐', '🧦'];
+
         const LEVELS = [
-            { target: 100, moves: 14 }, { target: 130, moves: 14 }, { target: 160, moves: 13 },
-            { target: 190, moves: 13 }, { target: 220, moves: 12 }, { target: 250, moves: 12 },
-            { target: 280, moves: 12 }, { target: 310, moves: 11 }, { target: 340, moves: 11 },
-            { target: 370, moves: 11 }, { target: 400, moves: 10 }, { target: 430, moves: 10 },
-            { target: 460, moves: 10 }, { target: 490, moves: 9  }, { target: 520, moves: 9  },
-            { target: 560, moves: 9  }, { target: 600, moves: 8  }, { target: 650, moves: 8  },
-            { target: 700, moves: 8  }
+            { moves: 12, goals: [{ type: 0, count: 6 }], hint: "Первый уровень — разогрев! Даже снеговик справится, а ты тем более 😉" },
+            { moves: 12, goals: [{ type: 1, count: 6 }], hint: "Звеним! Чем громче колокольчики, тем ближе Новый год 🔔" },
+            { moves: 12, goals: [{ type: 2, count: 8 }], hint: "Лови снежинки, пока они не растаяли в твоих руках ❄️" },
+            { moves: 14, goals: [{ type: 3, count: 6 }, { type: 0, count: 6 }], hint: "Звёзды и подарки — классика новогоднего вечера ✨🎁" },
+            { moves: 14, goals: [{ type: 4, count: 8 }], hint: "Носки? Серьёзно? Ладно, собираем — зато тёплые 🧦" },
+            { moves: 15, goals: [{ type: 1, count: 8 }, { type: 2, count: 8 }], hint: "Мороз и звон — идеальный дуэт для зимней прогулки ❄️🔔" },
+            { moves: 15, goals: [{ type: 0, count: 10 }], hint: "Дед Мороз уже нервно поглядывает на твой мешок подарков 🎅" },
+            { moves: 15, goals: [{ type: 3, count: 8 }, { type: 2, count: 6 }], hint: "Сияние звёзд и снежинки — как наша ёлочка ✨❄️" },
+            { moves: 16, goals: [{ type: 4, count: 8 }, { type: 1, count: 8 }], hint: "Колокольчики на носках? Смешно и мило 🧦🔔" },
+            { moves: 16, goals: [{ type: 1, count: 10 }], hint: "Половина пути! Колокольчики уже сами просятся в ряд 🔔" },
+            { moves: 16, goals: [{ type: 0, count: 8 }, { type: 3, count: 8 }], hint: "Подарки со звёздами — мечта любого ребёнка 🎁⭐" },
+            { moves: 17, goals: [{ type: 2, count: 10 }, { type: 4, count: 8 }], hint: "Снежинки и носочки — зима в самом разгаре ❄️🧦" },
+            { moves: 17, goals: [{ type: 3, count: 10 }, { type: 1, count: 10 }], hint: "Звёздный звон! Ты почти профессионал ✨🔔" },
+            { moves: 18, goals: [{ type: 0, count: 12 }], hint: "Мешок подарков трещит по швам 🎁" },
+            { moves: 18, goals: [{ type: 4, count: 10 }, { type: 2, count: 8 }], hint: "Тёплые носки и снежинки — уют и волшебство 🧦❄️" },
+            { moves: 18, goals: [{ type: 1, count: 10 }, { type: 0, count: 10 }], hint: "Двойной удар: звон и подарки! Ты в ударе 💪" },
+            { moves: 19, goals: [{ type: 3, count: 12 }, { type: 2, count: 8 }], hint: "Звёздопад! Не упусти ни одной ⭐❄️" },
+            { moves: 20, goals: [{ type: 1, count: 12 }, { type: 4, count: 10 }], hint: "Последние штрихи перед боем курантов 🕛" },
+            { moves: 22, goals: [{ type: 0, count: 12 }, { type: 3, count: 10 }, { type: 2, count: 8 }], hint: "Финальный уровень! Собери всё новогоднее волшебство 🎄✨" }
+        ];
+
+        const WIN_PHRASES = [
+            "Ты просто волшебник! 🎅",
+            "Ёлочка бы гордилась тобой! 🎄",
+            "Ещё чуть-чуть — и Новый год! 🎉",
+            "Твоя любимая в восторге! ❤️",
+            "Снежинки аплодируют! 👏",
+            "Красавчик, что тут скажешь 😎"
         ];
 
         let board = [];
@@ -464,47 +846,94 @@
         let processing = false;
         let gameOver = false;
         let curLevel = parseInt(localStorage.getItem('ny_match3_level') || '0', 10);
-        if (curLevel >= LEVELS.length || isNaN(curLevel)) curLevel = 0;
-        let score = 0, moves = 0, target = 0;
+        if (isNaN(curLevel) || curLevel < 0 || curLevel >= LEVELS.length) curLevel = 0;
+
+        let moves = 0;
+        let progress = [0, 0, 0, 0, 0];
+        let hintTimeout = null;
+        let hintedCells = [];
 
         const boardEl = document.getElementById('board');
         const lvlEl = document.getElementById('lvl-display');
-        const targetEl = document.getElementById('target-display');
-        const scoreEl = document.getElementById('score-display');
         const movesEl = document.getElementById('moves-display');
+        const movesBadge = document.getElementById('moves-badge');
+        const goalsRow = document.getElementById('goals-row');
+        const hintTextEl = document.getElementById('level-hint-text');
         const gameMsgEl = document.getElementById('game-msg');
+        const hintBtn = document.getElementById('hint-btn');
         const restartBtn = document.getElementById('restart-btn');
-        const nextBtn = document.getElementById('next-btn');
+        const overlay = document.getElementById('game-overlay');
+        const overlayEmoji = document.getElementById('overlay-emoji');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlayText = document.getElementById('overlay-text');
+        const overlayPrimary = document.getElementById('overlay-primary');
+        const overlaySecondary = document.getElementById('overlay-secondary');
 
+        hintBtn.addEventListener('click', showHint);
         restartBtn.addEventListener('click', () => initLevel(curLevel));
-        nextBtn.addEventListener('click', () => {
-            curLevel++;
-            if (curLevel >= LEVELS.length) curLevel = 0;
+
+        overlayPrimary.addEventListener('click', () => {
+            if (overlayPrimary.dataset.action === 'next') {
+                const next = (curLevel + 1) % LEVELS.length;
+                initLevel(next);
+            } else {
+                initLevel(curLevel);
+            }
+        });
+
+        overlaySecondary.addEventListener('click', () => {
             initLevel(curLevel);
         });
 
         function initLevel(lvl) {
             curLevel = lvl;
             const cfg = LEVELS[curLevel];
-            target = cfg.target;
+
             moves = cfg.moves;
-            score = 0;
+            progress = [0, 0, 0, 0, 0];
             sel = null;
             processing = false;
             gameOver = false;
-            nextBtn.classList.add('hidden');
+
+            clearHint();
+            overlay.classList.add('hidden');
             gameMsgEl.textContent = '';
-            gameMsgEl.style.color = '#fff';
 
             lvlEl.textContent = curLevel + 1;
-            targetEl.textContent = target;
-            scoreEl.textContent = 0;
-            movesEl.textContent = moves;
+            hintTextEl.textContent = cfg.hint;
+
+            updateHud();
+            renderGoals();
 
             createBoard();
             ensurePlayable();
-            renderBoard();
-            updateHud();
+            renderBoard(true);
+        }
+
+        function updateHud() {
+            movesEl.textContent = Math.max(moves, 0);
+            movesBadge.classList.toggle('low', moves <= 3 && !gameOver);
+        }
+
+        function renderGoals(bumpedType = -1) {
+            const cfg = LEVELS[curLevel];
+            goalsRow.innerHTML = '';
+            cfg.goals.forEach(g => {
+                const have = Math.min(progress[g.type], g.count);
+                const done = have >= g.count;
+                const chip = document.createElement('div');
+                chip.className = 'goal-chip' + (done ? ' done' : '');
+                chip.innerHTML = `
+                    <span class="goal-icon">${GEM_EMOJI[g.type]}</span>
+                    <span>${have}/${g.count}</span>
+                    ${done ? '<span class="check">✓</span>' : ''}
+                `;
+                if (bumpedType === g.type) {
+                    chip.classList.add('bump');
+                    setTimeout(() => chip.classList.remove('bump'), 320);
+                }
+                goalsRow.appendChild(chip);
+            });
         }
 
         function createBoard() {
@@ -516,6 +945,7 @@
                 }
                 board.push(row);
             }
+            // Убираем начальные совпадения
             while (findMatches().size > 0) {
                 for (let r = 0; r < ROWS; r++) {
                     for (let c = 0; c < COLS; c++) {
@@ -525,70 +955,101 @@
             }
         }
 
-        function ensurePlayable() {
-            let attempts = 0;
-            while (!hasValidMove() && attempts < 50) {
-                const r1 = Math.floor(Math.random() * ROWS);
-                const c1 = Math.floor(Math.random() * COLS);
-                const r2 = Math.floor(Math.random() * ROWS);
-                const c2 = Math.floor(Math.random() * COLS);
-                [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
-                attempts++;
-            }
-            if (!hasValidMove()) {
-                // Перемешиваем полностью
-                for (let r = 0; r < ROWS; r++) {
-                    for (let c = 0; c < COLS; c++) {
-                        board[r][c] = Math.floor(Math.random() * GEMS);
+        function findValidMove() {
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    if (c + 1 < COLS) {
+                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
+                        const ok = findMatches().size > 0;
+                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
+                        if (ok) return [{ r, c }, { r, c: c + 1 }];
+                    }
+                    if (r + 1 < ROWS) {
+                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
+                        const ok = findMatches().size > 0;
+                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
+                        if (ok) return [{ r, c }, { r: r + 1, c }];
                     }
                 }
-                while (findMatches().size > 0) {
+            }
+            return null;
+        }
+
+        function ensurePlayable() {
+            if (!findValidMove()) {
+                // Перемешиваем, пока не появится ход и не будет совпадений
+                let guard = 0;
+                do {
                     for (let r = 0; r < ROWS; r++) {
                         for (let c = 0; c < COLS; c++) {
                             board[r][c] = Math.floor(Math.random() * GEMS);
                         }
                     }
-                }
+                    while (findMatches().size > 0) {
+                        for (let r = 0; r < ROWS; r++) {
+                            for (let c = 0; c < COLS; c++) {
+                                board[r][c] = Math.floor(Math.random() * GEMS);
+                            }
+                        }
+                    }
+                    guard++;
+                } while (!findValidMove() && guard < 50);
             }
         }
 
-        function hasValidMove() {
-            for (let r = 0; r < ROWS; r++) {
-                for (let c = 0; c < COLS; c++) {
-                    // swap right
-                    if (c + 1 < COLS) {
-                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
-                        const ok = findMatches().size > 0;
-                        [board[r][c], board[r][c + 1]] = [board[r][c + 1], board[r][c]];
-                        if (ok) return true;
-                    }
-                    // swap down
-                    if (r + 1 < ROWS) {
-                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
-                        const ok = findMatches().size > 0;
-                        [board[r][c], board[r + 1][c]] = [board[r + 1][c], board[r][c]];
-                        if (ok) return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        function renderBoard() {
+        function renderBoard(spawnAll = false) {
             boardEl.innerHTML = '';
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
                     const d = document.createElement('div');
-                    d.className = `cell g${board[r][c]}`;
+                    const val = board[r][c];
+                    d.className = `cell g${val}` + (spawnAll ? ' spawn' : '');
                     if (sel && sel.r === r && sel.c === c) d.classList.add('sel');
+                    if (hintedCells.some(p => p.r === r && p.c === c)) d.classList.add('hint');
+
+                    const span = document.createElement('span');
+                    span.className = 'gem';
+                    span.textContent = GEM_EMOJI[val];
+                    d.appendChild(span);
+
                     d.addEventListener('click', () => onCellClick(r, c));
                     boardEl.appendChild(d);
                 }
             }
         }
 
+        function clearHint() {
+            if (hintTimeout) {
+                clearTimeout(hintTimeout);
+                hintTimeout = null;
+            }
+            hintedCells = [];
+            document.querySelectorAll('.cell.hint').forEach(el => el.classList.remove('hint'));
+        }
+
+        function showHint() {
+            if (processing || gameOver) return;
+            clearHint();
+            const mv = findValidMove();
+            if (!mv) {
+                gameMsgEl.textContent = "Ходов нет — сейчас всё перемешаю 🔄";
+                return;
+            }
+            hintedCells = mv;
+            renderBoard();
+            gameMsgEl.textContent = "Подсветила возможный ход 💡";
+
+            hintTimeout = setTimeout(() => {
+                clearHint();
+                renderBoard();
+                if (gameMsgEl.textContent.includes('возможный ход')) gameMsgEl.textContent = '';
+            }, 1800);
+        }
+
         function onCellClick(r, c) {
             if (processing || gameOver) return;
+            clearHint();
+
             if (!sel) {
                 sel = { r, c };
                 renderBoard();
@@ -625,7 +1086,11 @@
                     renderBoard();
                     processing = false;
                     gameMsgEl.textContent = 'Нет совпадений, попробуй другой ход 🙂';
-                    setTimeout(() => { if (!gameOver) gameMsgEl.textContent = ''; }, 1000);
+                    setTimeout(() => {
+                        if (!gameOver && gameMsgEl.textContent.startsWith('Нет совпадений')) {
+                            gameMsgEl.textContent = '';
+                        }
+                    }, 1000);
                 }
             }, 170);
         }
@@ -636,7 +1101,9 @@
                 for (let c = 0; c < COLS - 2; c++) {
                     const v = board[r][c];
                     if (v !== null && v === board[r][c + 1] && v === board[r][c + 2]) {
-                        set.add(`${r},${c}`); set.add(`${r},${c + 1}`); set.add(`${r},${c + 2}`);
+                        set.add(`${r},${c}`);
+                        set.add(`${r},${c + 1}`);
+                        set.add(`${r},${c + 2}`);
                     }
                 }
             }
@@ -644,7 +1111,9 @@
                 for (let r = 0; r < ROWS - 2; r++) {
                     const v = board[r][c];
                     if (v !== null && v === board[r + 1][c] && v === board[r + 2][c]) {
-                        set.add(`${r},${c}`); set.add(`${r + 1},${c}`); set.add(`${r + 2},${c}`);
+                        set.add(`${r},${c}`);
+                        set.add(`${r + 1},${c}`);
+                        set.add(`${r + 2},${c}`);
                     }
                 }
             }
@@ -652,18 +1121,36 @@
         }
 
         function resolveMatches(matches) {
-            score += matches.size * 10;
-            updateHud();
+            const bumpedTypes = new Set();
 
-            matches.forEach(k => {
-                const [r, c] = k.split(',').map(Number);
-                board[r][c] = null;
+            // Анимация исчезновения
+            const cellNodes = boardEl.querySelectorAll('.cell');
+            matches.forEach(key => {
+                const [r, c] = key.split(',').map(Number);
+                const idx = r * COLS + c;
+                const node = cellNodes[idx];
+                if (node) node.classList.add('clearing');
+
+                // Учитываем собранное для целей
+                const type = board[r][c];
+                if (type !== null) {
+                    progress[type]++;
+                    bumpedTypes.add(type);
+                }
             });
-            renderBoard();
+
+            renderGoals(bumpedTypes.size === 1 ? [...bumpedTypes][0] : -1);
 
             setTimeout(() => {
+                matches.forEach(key => {
+                    const [r, c] = key.split(',').map(Number);
+                    board[r][c] = null;
+                });
+
                 applyGravity();
                 renderBoard();
+                updateHud();
+
                 setTimeout(() => {
                     const nextMatches = findMatches();
                     if (nextMatches.size > 0) {
@@ -673,7 +1160,7 @@
                         checkEnd();
                     }
                 }, 170);
-            }, 150);
+            }, 230);
         }
 
         function applyGravity() {
@@ -682,60 +1169,80 @@
                 for (let r = ROWS - 1; r >= 0; r--) {
                     if (board[r][c] !== null) col.push(board[r][c]);
                 }
-                while (col.length < ROWS) col.push(Math.floor(Math.random() * GEMS));
+                while (col.length < ROWS) {
+                    col.push(Math.floor(Math.random() * GEMS));
+                }
                 for (let r = ROWS - 1; r >= 0; r--) {
                     board[r][c] = col[ROWS - 1 - r];
                 }
             }
         }
 
-        function updateHud() {
-            scoreEl.textContent = score;
-            movesEl.textContent = Math.max(moves, 0);
+        function allGoalsDone() {
+            const cfg = LEVELS[curLevel];
+            return cfg.goals.every(g => progress[g.type] >= g.count);
         }
 
         function checkEnd() {
-            if (score >= target) {
+            if (allGoalsDone()) {
                 gameOver = true;
-                gameMsgEl.style.color = '#ffd700';
-                gameMsgEl.textContent = `Уровень ${curLevel + 1} пройден! 🎉`;
-                if (curLevel + 1 < LEVELS.length) {
-                    localStorage.setItem('ny_match3_level', String(curLevel + 1));
-                    nextBtn.classList.remove('hidden');
-                } else {
+                movesBadge.classList.remove('low');
+                updateHud();
+
+                const isLast = curLevel === LEVELS.length - 1;
+                overlayEmoji.textContent = isLast ? '🏆' : '🎉';
+                overlayTitle.textContent = isLast ? 'Все 19 уровней пройдены!' : `Уровень ${curLevel + 1} пройден!`;
+                overlayText.textContent = isLast
+                    ? 'Ты собрал всё новогоднее волшебство! Ты невероятный! С Новым годом, любимый ❤️'
+                    : WIN_PHRASES[Math.floor(Math.random() * WIN_PHRASES.length)];
+
+                if (isLast) {
                     localStorage.setItem('ny_match3_level', '0');
-                    gameMsgEl.textContent = 'Ты прошёл все 19 уровней! Ты невероятный! ❤️';
-                    curLevel = 0;
-                    nextBtn.classList.remove('hidden');
+                    overlayPrimary.textContent = 'Играть снова 🔄';
+                    overlayPrimary.dataset.action = 'restart';
+                } else {
+                    localStorage.setItem('ny_match3_level', String(curLevel + 1));
+                    overlayPrimary.textContent = 'Дальше →';
+                    overlayPrimary.dataset.action = 'next';
                 }
-            } else if (moves <= 0) {
+
+                overlaySecondary.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+                return;
+            }
+
+            if (moves <= 0) {
                 gameOver = true;
-                gameMsgEl.style.color = '#ff8a80';
-                gameMsgEl.textContent = 'Ходы кончились! Нажми «Заново» и попробуй ещё 💪';
-            } else if (!hasValidMove()) {
+                movesBadge.classList.remove('low');
+                updateHud();
+
+                overlayEmoji.textContent = '⏰';
+                overlayTitle.textContent = 'Ходы закончились!';
+                overlayText.textContent = 'Почти получилось! Нажми «Заново» и попробуй ещё — у тебя точно выйдет 💪';
+                overlayPrimary.textContent = 'Попробовать снова 🔄';
+                overlayPrimary.dataset.action = 'restart';
+                overlaySecondary.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                if (navigator.vibrate) navigator.vibrate(60);
+                return;
+            }
+
+            if (!findValidMove()) {
                 gameMsgEl.textContent = 'Нет доступных ходов — перемешиваю поле 🔄';
+                processing = true;
                 setTimeout(() => {
                     createBoard();
                     ensurePlayable();
-                    renderBoard();
+                    renderBoard(true);
+                    processing = false;
                     gameMsgEl.textContent = '';
                 }, 700);
             }
         }
 
+        // Старт
         initLevel(curLevel);
-
-        // ==================== ФОН ====================
-        const bgHearts = document.getElementById('bg-hearts');
-        for (let i = 0; i < 15; i++) {
-            let heart = document.createElement('div');
-            heart.className = 'heart-fly';
-            heart.innerHTML = '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
-            heart.style.animationDelay = Math.random() * 5 + 's';
-            bgHearts.appendChild(heart);
-        }
     </script>
 </body>
 </html>
