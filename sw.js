@@ -1,5 +1,12 @@
-const CACHE_NAME = 'love-app-v11';
-const urlsToCache = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const CACHE_NAME = 'love-app-v12';
+const urlsToCache = [
+    '/',
+    '/index.html',
+    '/newyear.html',
+    '/manifest.json',
+    '/icon-192.png',
+    '/icon-512.png'
+];
 
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache)));
