@@ -10,8 +10,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Для тебя">
     <link rel="apple-touch-icon" href="icon-192.png">
-    
-    <!-- Шрифт Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
@@ -41,7 +39,6 @@
             align-items: center;
         }
 
-        /* Парящие сердечки на фоне */
         .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
         .heart-fly { position: absolute; font-size: 20px; opacity: 0.15; color: var(--red-bright); animation: fly 6s linear infinite; }
         @keyframes fly {
@@ -50,7 +47,6 @@
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
 
-        /* Стеклянные карточки */
         .glass-card {
             background: var(--glass);
             backdrop-filter: blur(15px);
@@ -74,7 +70,6 @@
         h2 { font-weight: 600; font-size: 20px; margin: 0 0 15px; color: var(--text-white); }
         .lead { font-weight: 300; font-size: 14px; color: var(--text-muted); margin: 0 0 20px; line-height: 1.6; }
 
-        /* Красивая анимация вместо фото */
         .visual-header {
             position: relative;
             width: 140px;
@@ -100,7 +95,6 @@
         }
         @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
-        /* Кнопки */
         .tap-btn {
             display: block; width: 100%; padding: 16px;
             background: transparent; color: var(--text-white);
@@ -112,13 +106,11 @@
         }
         .tap-btn:active { background: var(--red-bright); box-shadow: 0 0 20px var(--red-bright); transform: scale(0.98); }
 
-        /* Экран установки */
         .step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 16px; text-align: left; border: 1px solid rgba(255,255,255,0.1); }
         .step-num { flex-shrink: 0; width: 24px; height: 24px; background: var(--red-bright); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
         .step-text { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
         .step-text b { color: var(--text-white); }
 
-        /* Экран любви */
         .love-message {
             text-align: center; font-size: 18px; font-weight: 400;
             color: var(--text-white); min-height: 50px;
@@ -126,17 +118,14 @@
             margin: 15px 0; padding: 0 10px; transition: opacity 0.3s;
         }
 
-        /* Календарь */
         .calendar { width: 100%; text-align: center; border-collapse: collapse; margin: 15px 0; font-size: 13px; }
         .calendar th { font-weight: 400; color: var(--text-muted); padding-bottom: 10px; font-size: 11px; }
         .calendar td { padding: 6px 0; color: var(--text-white); position: relative; font-weight: 300; }
         .calendar .active-day { font-weight: 600; color: var(--red-bright); font-size: 16px; text-shadow: 0 0 10px var(--red-bright); }
         .calendar .active-day::after { content: '❤️'; font-size: 8px; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); }
 
-        /* Текст (причины, обещания) */
         .reason-text { font-size: 15px; color: var(--text-white); min-height: 45px; display: flex; align-items: center; justify-content: center; font-style: italic; transition: opacity 0.3s; margin-top: 10px; text-align: center; }
 
-        /* МИНИ-ИГРА */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; }
         .game-cell {
             background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
@@ -147,11 +136,9 @@
         .game-cell.found { background: var(--red-bright); box-shadow: 0 0 15px var(--red-bright); }
         .game-cell.miss { background: rgba(255,255,255,0.02); opacity: 0.3; pointer-events: none; }
 
-        /* Кнопка обнимашек */
         .hug-btn { background: linear-gradient(135deg, #ca0808, #ff4d4d); border: none; box-shadow: 0 0 15px #ca0808; font-size: 18px; padding: 18px; }
         .hug-message { font-size: 16px; color: #fff; margin-top: 15px; font-weight: 600; display: none; animation: fadeIn 0.5s; }
 
-        /* Конверт */
         .envelope-container { margin-top: 15px; cursor: pointer; transition: transform 0.3s; }
         .envelope-container:active { transform: scale(0.95); }
         .envelope { font-size: 50px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
@@ -165,12 +152,29 @@
         }
         @keyframes openLetter { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* Секрет */
         .secret-box { background: rgba(0, 0, 0, 0.3); border: 1px dashed var(--red-bright); border-radius: 20px; padding: 20px; transition: all 0.5s; }
         .secret-box.unlocked { background: var(--red-bright); border: 2px solid #fff; box-shadow: 0 0 30px var(--red-bright); }
         .lock-icon { font-size: 40px; margin-bottom: 10px; display: block; }
         .secret-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
         .secret-box.unlocked .secret-text { color: #fff; }
+
+        .newyear-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            background: #120404;
+            color: #fff;
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .newyear-btn:active { transform: scale(0.97); box-shadow: 0 0 30px #ffd700; }
         
         .banner { position: fixed; bottom: 20px; left: 15px; right: 15px; max-width: 400px; margin: 0 auto; background: #000; border: 1px solid var(--red-bright); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 13px; text-align: center; z-index: 100; box-shadow: 0 0 15px rgba(202, 8, 8, 0.3); }
     </style>
@@ -201,7 +205,6 @@
     <!-- ЭКРАН 2: Любовь -->
     <div id="love-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
         
-        <!-- Блок 1: Приветствие (с анимацией вместо фото) -->
         <div class="glass-card">
             <div class="visual-header">
                 <div class="ring-1"></div>
@@ -214,7 +217,6 @@
             <button class="tap-btn" id="tap-btn">Признаться в любви 💖</button>
         </div>
 
-        <!-- Блок 2: Календарь -->
         <div class="glass-card">
             <h2>День нашего знакомства</h2>
             <p class="lead" style="margin-bottom: 5px;">Июнь | 2026</p>
@@ -228,7 +230,6 @@
             </table>
         </div>
 
-        <!-- Блок 3: МИНИ-ИГРА -->
         <div class="glass-card">
             <h2>Найди сердечко 🤫</h2>
             <p class="lead">Под одним из квадратов спрятано сердечко. Сможешь найти?</p>
@@ -236,7 +237,6 @@
             <div id="game-message" class="reason-text">Игра началась!</div>
         </div>
 
-        <!-- Блок 4: Обнимашки -->
         <div class="glass-card">
             <h2>Тебе нужна поддержка?</h2>
             <p class="lead">Нажми на кнопку, если тебе грустно или ты устал.</p>
@@ -244,14 +244,12 @@
             <div id="hug-message" class="hug-message">Я всегда рядом. Крепко обнимаю тебя! ❤️</div>
         </div>
 
-        <!-- Блок 5: За что я тебя люблю -->
         <div class="glass-card">
             <h2>За что я тебя люблю</h2>
             <div id="reason-text" class="reason-text">Нажми, чтобы узнать 👇</div>
             <button class="tap-btn" id="reason-btn">Узнать причину ✨</button>
         </div>
 
-        <!-- Блок 6: Смешные обещания -->
         <div class="glass-card">
             <h2>Мои забавные обещания 🤪</h2>
             <p class="lead">Что я готова сделать ради тебя (честно-честно)</p>
@@ -259,7 +257,6 @@
             <button class="tap-btn" id="funny-btn" style="border-color: #ffcc00; box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.1), 0 0 10px rgba(255, 204, 0, 0.2);">Получить обещание 🤞</button>
         </div>
 
-        <!-- Блок 7: Письмо -->
         <div class="glass-card">
             <h2>У меня для тебя письмо 💌</h2>
             <div class="envelope-container" id="envelope">
@@ -277,7 +274,6 @@
             </div>
         </div>
 
-        <!-- Блок 8: Секрет -->
         <div class="glass-card" style="margin-bottom: 60px;">
             <h2>Тут спрятан секрет 🎁</h2>
             <div class="secret-box" id="secret-box">
@@ -288,7 +284,8 @@
                 <div id="secret-content" class="hidden">
                     <h2 style="color: #fff; margin-bottom: 10px;">С Новым годом, любимый! 🎄</h2>
                     <p class="lead" style="color: #fff;">Спасибо, что был рядом весь этот год. Я очень счастлива, что ты у меня есть. Пусть следующий год принесет нам много радости! 💕</p>
-                    <div style="font-size: 30px;">🎉 🥂 ✨</div>
+                    <div style="font-size: 30px; margin-bottom: 10px;">🎉 🥂 ✨</div>
+                    <a href="newyear.html" class="newyear-btn">🎄 Открыть отдел 31 декабря</a>
                 </div>
             </div>
         </div>
@@ -300,7 +297,6 @@
     <script>
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-        // --- ДАННЫЕ ---
         const loveMessages = [
             "Ты — мой любимый человек ✨",
             "Я так счастлива, что ты у меня есть 💍",
@@ -321,7 +317,6 @@
             "За твою целеустремленность 🎯",
             "За то, как ты смотришь на меня 🌸"
         ];
-        let reasonIndex = 0;
 
         const funnyPromises = [
             "Обещаю отдавать тебе последний кусочек пиццы... ну, или хотя бы делиться! 🍕",
@@ -333,11 +328,10 @@
             "Обещаю поддерживать тебя во всех начинаниях, даже если ты решишь стать блогером-миллионером 🤳"
         ];
 
-        // --- ЭЛЕМЕНТЫ ---
         const installScreen = document.getElementById('install-screen');
         const loveScreen = document.getElementById('love-screen');
         const reminder = document.getElementById('reminder');
-        
+
         function showLove() {
             installScreen.classList.add('hidden');
             loveScreen.classList.remove('hidden');
@@ -346,7 +340,7 @@
             initGame();
         }
 
-        if (isStandalone) { showLove(); } 
+        if (isStandalone) { showLove(); }
         else { installScreen.classList.remove('hidden'); detectPlatform(); }
 
         function detectPlatform() {
@@ -361,7 +355,7 @@
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault(); deferredPrompt = e;
             const btn = document.getElementById('android-native-install');
-            if(btn) {
+            if (btn) {
                 btn.classList.remove('hidden');
                 btn.addEventListener('click', async () => {
                     if (!deferredPrompt) return;
@@ -377,7 +371,6 @@
             setTimeout(() => reminder.classList.add('hidden'), 10000);
         });
 
-        // --- ЛОГИКА КНОПОК ---
         document.getElementById('tap-btn').addEventListener('click', () => {
             const el = document.getElementById('love-message');
             el.style.opacity = 0;
@@ -393,8 +386,7 @@
             const el = document.getElementById('reason-text');
             el.style.opacity = 0;
             setTimeout(() => {
-                reasonIndex = Math.floor(Math.random() * reasons.length);
-                el.textContent = reasons[reasonIndex];
+                el.textContent = reasons[Math.floor(Math.random() * reasons.length)];
                 el.style.opacity = 1;
             }, 150);
             if (navigator.vibrate) navigator.vibrate(40);
@@ -404,20 +396,18 @@
             const el = document.getElementById('funny-text');
             el.style.opacity = 0;
             setTimeout(() => {
-                const rand = Math.floor(Math.random() * funnyPromises.length);
-                el.textContent = funnyPromises[rand];
+                el.textContent = funnyPromises[Math.floor(Math.random() * funnyPromises.length)];
                 el.style.opacity = 1;
             }, 150);
             if (navigator.vibrate) navigator.vibrate([20, 30, 20]);
         });
 
-        // --- ОБНИМАШКИ ---
         document.getElementById('hug-btn').addEventListener('click', () => {
             const msg = document.getElementById('hug-message');
             msg.style.display = 'block';
-            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]); 
-            
-            for(let i=0; i<10; i++) {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]);
+
+            for (let i = 0; i < 10; i++) {
                 let h = document.createElement('div');
                 h.innerHTML = '❤️';
                 h.style.position = 'fixed';
@@ -428,7 +418,7 @@
                 h.style.zIndex = '9999';
                 h.style.transition = 'all 1s ease-out';
                 document.body.appendChild(h);
-                
+
                 setTimeout(() => {
                     let x = (Math.random() - 0.5) * 300;
                     let y = (Math.random() - 0.5) * 300;
@@ -440,12 +430,10 @@
             }
         });
 
-        // --- МИНИ-ИГРА ---
         function initGame() {
             const grid = document.getElementById('game-grid');
             const msg = document.getElementById('game-message');
-            if(!grid) return;
-            
+            if (!grid) return;
             grid.innerHTML = '';
             const heartPos = Math.floor(Math.random() * 9);
 
@@ -453,16 +441,13 @@
                 const cell = document.createElement('div');
                 cell.classList.add('game-cell');
                 cell.dataset.index = i;
-                
-                cell.addEventListener('click', function() {
+                cell.addEventListener('click', function () {
                     if (this.classList.contains('found') || this.classList.contains('miss')) return;
-
                     if (i === heartPos) {
                         this.innerHTML = '❤️';
                         this.classList.add('found');
                         msg.textContent = "Ура! Ты нашел мое сердечко! 💖";
                         if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
-                        
                         setTimeout(() => {
                             msg.textContent = "Давай еще разок?";
                             initGame();
@@ -478,13 +463,12 @@
             }
         }
 
-        // --- КОНВЕРТ ---
         let isLetterOpen = false;
-        document.getElementById('envelope').addEventListener('click', function() {
+        document.getElementById('envelope').addEventListener('click', function () {
             const letter = document.getElementById('letter');
             const envIcon = this.querySelector('.envelope');
             const envText = this.querySelector('.lead');
-            
+
             if (!isLetterOpen) {
                 letter.style.display = 'block';
                 envIcon.textContent = '💌';
@@ -498,10 +482,12 @@
             }
         });
 
-        // --- СЕКРЕТ (31 ДЕКАБРЯ) ---
         function checkSecretDate() {
             const now = new Date();
-            const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() === 1);
+            const isTest = new URLSearchParams(window.location.search).has('test');
+            const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) ||
+                              (now.getMonth() === 0 && now.getDate() === 1) ||
+                              isTest;
             if (isNewYear) {
                 document.getElementById('secret-box').classList.add('unlocked');
                 document.getElementById('lock-icon').classList.add('hidden');
@@ -510,7 +496,6 @@
             }
         }
 
-        // --- ПАРЯЩИЕ СЕРДЕЧКИ ---
         const bgHearts = document.getElementById('bg-hearts');
         for (let i = 0; i < 15; i++) {
             let heart = document.createElement('div');
